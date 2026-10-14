@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Pricing Platform: price every risk, approve with confidence</title>
+<meta name="description" content="Build commercial insurance products without code, quote them per risk, route approvals by authority, issue branded documents, and follow every number to the cent. English and Arabic, five Gulf currencies.">
+<meta name="theme-color" content="#060913">
+<meta property="og:title" content="Insurance Pricing Platform">
+<meta property="og:description" content="No-code product builder, per-risk pricing, authority-based approvals, branded quote documents, and a clean API.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f6fed'/%3E%3Cpath d='M12 5l7 4-7 4-7-4 7-4z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5 13l7 4 7-4' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round' opacity='.6'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:400;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:500;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:600;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2')}
+:root{
+  --bg:#060913;--bg2:#0b1230;--panel:#0f1838;--panel2:#141f47;--ink:#f4f7ff;--mute:#a4b3d9;--line:rgba(150,175,255,.18);
+  --blue:#4d9bff;--brand:#2f6fed;--violet:#7b5cff;--teal:#2fe0b0;--amber:#ffbf5a;--pink:#ff7a9c;--ok:#35d58b;--bad:#ff5d73;
+  --font:'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --r:20px;--shadow:0 30px 80px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+p{margin:0}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.grad{background:linear-gradient(95deg,#7cc0ff,#7b5cff 45%,#2fe0b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:'';width:26px;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
+section{position:relative;padding:110px 0;overflow-x:clip}
+.sec-head{max-width:780px;margin-bottom:54px}
+.sec-head h2{font-size:clamp(34px,5vw,58px);margin:14px 0 16px}
+.sec-head p{color:var(--mute);font-size:19px}
+
+/* ---------- backdrop */
+.bg-glow{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 12% -5%,rgba(79,110,255,.28),transparent 60%),radial-gradient(800px 600px at 95% 15%,rgba(47,224,176,.14),transparent 60%),radial-gradient(900px 700px at 50% 110%,rgba(123,92,255,.2),transparent 60%),var(--bg)}
+.bg-grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(120,150,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);animation:gridmove 30s linear infinite}
+@keyframes gridmove{to{background-position:64px 64px}}
+.cursor-glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(77,155,255,.2),transparent 65%);pointer-events:none;z-index:-1;transition:opacity .3s;opacity:0}
+
+/* ---------- nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(6,9,19,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;box-shadow:0 0 24px rgba(77,155,255,.6)}
+.nav-links{display:flex;gap:24px;margin-inline-start:auto;font-weight:600;font-size:15px;color:var(--mute)}
+.nav-links a{text-decoration:none;position:relative;padding:6px 0;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:14px 24px;font:700 16px var(--font);cursor:pointer;text-decoration:none;color:#fff;position:relative;transition:transform .2s,box-shadow .3s}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--violet));box-shadow:0 10px 40px rgba(79,110,255,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 54px rgba(79,110,255,.75)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.btn svg{width:18px;height:18px}
+.burger{display:none}
+@media(max-width:860px){.nav-links{display:none}.nav-in .btn{margin-inline-start:auto;padding:10px 16px;font-size:14px}}
+
+/* ---------- hero */
+.hero{padding:150px 0 60px;overflow:hidden}
+#sparks{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(77,155,255,.1);border:1px solid rgba(77,155,255,.35);font-weight:600;font-size:14px;color:#cfe2ff;margin-bottom:26px}
+.pill i{width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:12px;color:#04102a;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(77,155,255,.7)}70%{box-shadow:0 0 0 12px rgba(77,155,255,0)}100%{box-shadow:0 0 0 0 rgba(77,155,255,0)}}
+.hero h1{font-size:clamp(40px,5.4vw,76px);letter-spacing:-.035em}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.9,.2,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero p.lead{font-size:21px;color:var(--mute);max-width:560px;margin:26px 0 34px;opacity:0;animation:fade .9s .5s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:fade .9s .65s forwards}
+@keyframes fade{to{opacity:1}}
+.ticker{margin-top:38px;display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:rgba(15,24,56,.75);border:1px solid var(--line);max-width:560px;opacity:0;animation:fade .9s .8s forwards}
+.ticker .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 14px var(--ok);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.ticker b{font-size:22px;font-variant-numeric:tabular-nums}
+.ticker small{display:block;color:var(--mute);font-size:13px}
+.hero-art{position:relative;perspective:1600px;min-height:520px}
+.shot{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(150,175,255,.3);box-shadow:var(--shadow),0 0 80px rgba(77,155,255,.25);background:#f4f6fa;transform-style:preserve-3d;transition:transform .15s ease-out}
+.shot img{width:100%;height:auto}
+.hero-art .shot{transform:rotateY(-12deg) rotateX(6deg)}
+.float{position:absolute;border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 0 1px rgba(150,175,255,.3);will-change:transform;animation:bob 6s ease-in-out infinite}
+.float img{border-radius:14px;width:100%;height:auto}
+.chip{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;color:#16213f;font-weight:700;font-size:15px;white-space:nowrap}
+.chip b{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef1f7;color:#5a6785}
+.chip.red{color:#c4162f}.chip.green{color:#118a52}.chip.amber{background:#fff1dc;color:#9a5a00}
+.chip svg{width:20px;height:20px;flex:none}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.f1{left:-7%;top:6%;width:30%;animation-delay:-1s;background:#fff;padding:8px 14px}.f2{right:-4%;top:-3%;width:30%;animation-delay:-2.5s;background:#fff;padding:8px 14px}
+.f3{left:-6%;bottom:20%;animation-delay:-4s}.f4{right:-5%;top:36%;animation-delay:-3s}
+.f5{left:8%;bottom:-4%;animation-delay:-5s}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:340px;margin-top:20px}.f3,.f5{display:none}.f1{left:0}.f2{right:0}.f4{right:0;font-size:13px}.hero-art .shot{transform:none}}
+
+/* ---------- marquee */
+.marquee{padding:26px 0;border-block:1px solid var(--line);overflow:hidden;background:rgba(10,16,40,.5)}
+.marq-track{display:flex;gap:54px;width:max-content;animation:marq 48s linear infinite}
+.marquee:hover .marq-track{animation-play-state:paused}
+.marq-track span{display:flex;align-items:center;gap:14px;font-weight:700;font-size:19px;color:#c7d6fb;white-space:nowrap}
+.marq-track span i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.stat{padding:26px 22px;border-radius:var(--r);background:linear-gradient(160deg,rgba(20,31,71,.9),rgba(11,18,48,.7));border:1px solid var(--line);position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;inset:auto -30% -60% -30%;height:100%;background:radial-gradient(circle,rgba(77,155,255,.25),transparent 60%)}
+.stat b{display:block;font-size:50px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-weight:500;font-size:15px}
+
+/* ---------- journey */
+.journey{padding:0;height:auto}
+.j-pin{height:900vh}
+.j-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:50px}
+.j-top{margin-bottom:24px}
+.j-top h2{font-size:clamp(30px,4vw,48px);margin-top:10px}
+.j-path{position:relative;height:74px;margin:6px 0 20px}
+.j-path svg{position:absolute;inset:0;width:100%;height:74px;overflow:visible}
+.j-nodes{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-start}
+.j-node{width:0;display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0}
+.j-node i{display:block;width:34px;height:34px;margin-top:3px;border-radius:50%;background:var(--panel);border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:var(--mute);transition:all .4s;transform:translateX(0)}
+.j-node em{position:absolute;top:44px;white-space:nowrap;font-style:normal;font-size:13px;font-weight:600;color:var(--mute);transition:color .3s}
+.j-node.done i{background:var(--brand);border-color:var(--brand);color:#fff}
+.j-node.active i{background:#fff;color:#0a1230;border-color:#fff;transform:scale(1.28);box-shadow:0 0 0 8px rgba(77,155,255,.25),0 0 34px var(--blue)}
+.j-node.active em{color:#fff}
+.j-body{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;min-height:0}
+.j-text{position:relative;min-height:330px}
+.j-step{position:absolute;inset:0;opacity:0;transform:translateY(26px);pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1)}
+.j-step.on{opacity:1;transform:none;pointer-events:auto}
+.j-step .who{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid;margin-bottom:16px}
+.j-step .who b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#06101f}
+.j-step h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px}
+.j-step p{color:var(--mute);font-size:18px;margin-bottom:16px}
+.j-step ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.j-step li{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:#dbe6ff;font-size:16.5px}
+.j-step li::before{content:'';flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/70% no-repeat}
+.j-visual{position:relative;perspective:1500px}
+.j-visual .shot{aspect-ratio:16/10;transform:rotateY(-6deg) rotateX(3deg)}
+.j-visual .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.06);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.j-visual .shot img.on{opacity:1;transform:none}
+.j-badge{position:absolute;z-index:3;padding:10px 16px;border-radius:14px;background:rgba(8,14,34,.94);border:1.5px solid var(--blue);font-weight:700;font-size:15px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 30px rgba(77,155,255,.45);opacity:0;transform:translateY(14px) scale(.9);transition:all .5s cubic-bezier(.2,.9,.2,1) .25s}
+.j-badge.on{opacity:1;transform:none}
+.j-hint{margin-top:16px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:10px}
+.j-hint i{display:inline-block;width:20px;height:32px;border:2px solid var(--mute);border-radius:12px;position:relative}
+.j-hint i::after{content:'';position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--blue);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(10px)}}
+@media(max-width:980px){
+  .j-pin{height:auto}.j-stage{position:static;height:auto;padding:90px 0}
+  .j-path{display:none}.j-body{grid-template-columns:1fr}.j-text{min-height:0}
+  .j-step{position:static;opacity:1;transform:none;margin-bottom:60px}.j-visual{display:none}.j-hint{display:none}
+}
+
+/* ---------- calculator */
+.calc{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:start}
+.panel{border-radius:var(--r);background:linear-gradient(165deg,rgba(20,31,71,.92),rgba(11,18,48,.85));border:1px solid var(--line);padding:26px;position:relative}
+.panel.glow{box-shadow:0 0 0 1px rgba(77,155,255,.25),0 30px 90px rgba(47,111,237,.25)}
+.fld{display:grid;gap:7px;margin-bottom:16px}
+.fld label{font-weight:700;font-size:14px;color:#cfdcff;display:flex;justify-content:space-between}
+.fld label output{color:var(--blue);font-variant-numeric:tabular-nums}
+.fld select,.fld input[type=number]{font:600 16px var(--font);color:#fff;background:#0a1230;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.fld select:focus,.fld input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(77,155,255,.25)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue) var(--p,50%),#1b2755 var(--p,50%));outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(77,155,255,.35);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(77,155,255,.35);cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;margin:6px 0;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.seg{display:inline-flex;padding:5px;border-radius:14px;background:#0a1230;border:1px solid var(--line);gap:4px}
+.seg button{border:0;background:none;color:var(--mute);font:700 15px var(--font);padding:10px 18px;border-radius:10px;cursor:pointer;transition:all .25s}
+.seg button[aria-pressed=true]{background:linear-gradient(120deg,var(--brand),var(--violet));color:#fff;box-shadow:0 6px 22px rgba(79,110,255,.5)}
+.wf-row{display:grid;grid-template-columns:250px 1fr 112px;gap:14px;align-items:center;margin:11px 0;font-weight:600;font-size:15.5px;transition:opacity .4s,max-height .4s,margin .4s;max-height:56px}
+.wf-row.hide{opacity:0;max-height:0;margin:0;overflow:hidden}
+.wf-rail{height:24px;border-radius:8px;background:rgba(160,180,255,.08);position:relative}
+.wf-bar{position:absolute;top:0;bottom:0;border-radius:8px;transition:left .6s cubic-bezier(.2,.9,.2,1),width .6s cubic-bezier(.2,.9,.2,1)}
+.wf-val{font-variant-numeric:tabular-nums;text-align:end;font-weight:800}
+.tag{white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:var(--pink);color:#2a0612;margin-inline-start:8px;vertical-align:middle}
+.wf-note{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(77,155,255,.08);border:1px dashed rgba(77,155,255,.4);color:#cfe0ff;font-size:15px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.calc{grid-template-columns:1fr}.wf-row{grid-template-columns:150px 1fr 92px;font-size:13px}.tag{display:none}}
+
+/* ---------- features */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cdd9f7;padding:12px 20px;border-radius:999px;font:700 15px var(--font);cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .25s}
+.tab:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.tab[aria-selected=true]{background:linear-gradient(120deg,var(--brand),var(--violet));border-color:transparent;color:#fff;box-shadow:0 10px 32px rgba(79,110,255,.5)}
+.tab small{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 8px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.flip{perspective:1100px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer;height:262px;opacity:0;transform:translateY(24px) scale(.97);animation:cardin .6s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes cardin{to{opacity:1;transform:none}}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.9,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .flip-in{transform:rotateY(180deg)}.flip[aria-pressed=true]:hover .flip-in{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;border-radius:var(--r);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.front{background:linear-gradient(160deg,rgba(22,34,78,.95),rgba(11,18,48,.9))}
+.front::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 60%,var(--c,var(--blue)) 85%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--blue)) 20%,transparent);color:var(--c,var(--blue));margin-bottom:16px;box-shadow:0 0 28px color-mix(in srgb,var(--c,var(--blue)) 35%,transparent)}
+.ico svg{width:26px;height:26px}
+.front h4{font-size:21px;margin-bottom:8px}
+.front p{color:var(--mute);font-size:15.5px;line-height:1.45}
+.front .more{margin-top:auto;font-size:13px;font-weight:700;color:var(--c,var(--blue));display:flex;align-items:center;gap:6px}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,color-mix(in srgb,var(--c,var(--blue)) 24%,#0b1230),#0b1230);border-color:color-mix(in srgb,var(--c,var(--blue)) 60%,transparent);overflow:auto}
+.back h5{font-size:12.5px;margin:0 0 10px;color:var(--c,var(--blue));letter-spacing:.08em;text-transform:uppercase}
+.back ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.8px;line-height:1.4;color:#e5edff}
+.back li{padding-inline-start:18px;position:relative}
+.back li::before{content:'';position:absolute;inset-inline-start:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--c,var(--blue));transform:rotate(45deg)}
+.tabhint{color:var(--mute);font-size:14px;margin:-18px 0 26px;display:flex;align-items:center;gap:8px}
+
+/* ---------- gallery */
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 40px;margin-inline:-20px;scrollbar-width:thin;scrollbar-color:var(--brand) transparent}
+.slide{flex:0 0 min(720px,86vw);scroll-snap-align:center}
+.slide .shot{aspect-ratio:16/10;transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s}
+.slide .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.slide:hover .shot{transform:translateY(-8px) scale(1.015);box-shadow:var(--shadow),0 0 90px rgba(77,155,255,.45)}
+.slide h4{font-size:22px;margin:18px 0 6px}
+.slide p{color:var(--mute);font-size:16px}
+.galnav{display:flex;gap:10px;margin-top:-10px}
+
+/* ---------- routing diagram */
+.route{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+#routeSvg{width:100%;height:auto;border-radius:var(--r);background:linear-gradient(160deg,rgba(18,28,66,.92),rgba(9,14,36,.9));border:1px solid var(--line)}
+.acc{display:grid;gap:12px}
+.acc-item{border-radius:16px;border:1px solid var(--line);background:rgba(15,24,56,.7);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.acc-item.open{border-color:rgba(77,155,255,.6);box-shadow:0 0 40px rgba(77,155,255,.15)}
+.acc-btn{width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:none;border:0;color:#fff;font:700 18px var(--font);padding:20px 22px;cursor:pointer}
+.acc-btn .chev{margin-inline-start:auto;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:transform .4s,background .3s;flex:none}
+.acc-item.open .chev{transform:rotate(180deg);background:var(--brand)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.9,.2,1)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-panel .in{padding:0 22px 22px;color:#c9d7fb;font-size:16.5px}
+.acc-panel .in p+p,.acc-panel .in ul{margin-top:10px}
+.acc-panel ul{padding-inline-start:20px;margin-bottom:0}
+@media(max-width:980px){.route{grid-template-columns:1fr}}
+
+/* ---------- roles */
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.role{height:300px}
+.role .front h4{font-size:22px}
+.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#06101f;margin-bottom:16px;background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 36px color-mix(in srgb,var(--c) 60%,transparent)}
+
+/* ---------- document */
+.docgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.paper{position:relative;max-width:440px;margin-inline:auto;transform:rotate(-3deg);transition:transform .6s}
+.paper:hover{transform:rotate(0) scale(1.02)}
+.paper img{border-radius:6px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+.stamp{position:absolute;right:8%;bottom:20%;width:30%;aspect-ratio:1;border-radius:50%;border:4px solid #c1273a;color:#c1273a;display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;letter-spacing:.1em;transform:rotate(-14deg) scale(2.4);opacity:0;mix-blend-mode:multiply;background:rgba(193,39,58,.05)}
+.stamp::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid #c1273a}
+.paper.in .stamp{animation:stampit .7s .5s cubic-bezier(.2,.9,.2,1.2) forwards}
+@keyframes stampit{60%{transform:rotate(-14deg) scale(.92);opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:.92}}
+.wm{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font-weight:800;font-size:clamp(24px,6.4vw,46px);letter-spacing:.06em;color:rgba(0,0,0,.14);transform:rotate(-35deg);transition:opacity .6s;pointer-events:none}
+.paper.in .wm{opacity:0;transition-delay:.4s}
+.checks{display:grid;gap:14px;margin-top:26px}
+.checks div{display:flex;gap:14px;align-items:flex-start}
+.checks b{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(47,224,176,.15);color:var(--teal);display:grid;place-items:center}
+.checks span{color:#d4e0ff}
+.checks strong{display:block;color:#fff}
+@media(max-width:980px){.docgrid{grid-template-columns:1fr}}
+
+/* ---------- api */
+.apigrid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.term{border-radius:var(--r);background:#050a1c;border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#0d1634;font-weight:600;font-size:13px;color:var(--mute)}
+.term-bar i{width:11px;height:11px;border-radius:50%}
+.term pre{margin:0;padding:20px;font:500 13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0ff;min-height:330px;white-space:pre-wrap;word-break:break-word}
+.k{color:#7cc0ff}.s{color:#7ee6b8}.n{color:#ffcf7a}.c{color:#6e7fae}
+.caret{display:inline-block;width:8px;height:16px;background:var(--blue);vertical-align:-3px;animation:blink 1s infinite}
+.ops{display:grid;gap:14px;margin-bottom:20px}
+.op{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:rgba(15,24,56,.75);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.op:hover{transform:translateX(8px);border-color:var(--blue)}
+.op code{font:600 14px ui-monospace,Menlo,Consolas,monospace;color:#cfe0ff}
+.m{font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:8px;background:rgba(53,213,139,.18);color:var(--ok)}
+.m.get{background:rgba(77,155,255,.2);color:var(--blue)}
+@media(max-width:980px){.apigrid{grid-template-columns:1fr}}
+
+/* ---------- platform */
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.lang{display:grid;gap:10px}
+.lang .row{display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:#0a1230;font-weight:600}
+.lang .row b{font-variant-numeric:tabular-nums}
+.os{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.os span{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700;font-size:14.5px}
+.cur{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cur span{padding:8px 14px;border-radius:12px;background:#0a1230;border:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}
+.cur span small{color:var(--mute);font-weight:500;margin-inline-start:6px}
+
+/* ---------- roadmap & faq */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:980px){.two{grid-template-columns:1fr}}
+.badge-now,.badge-next{font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px;margin-inline-start:10px}
+.badge-now{background:rgba(53,213,139,.2);color:var(--ok)}.badge-next{background:rgba(255,191,90,.2);color:var(--amber)}
+
+/* ---------- cta + footer */
+.final{text-align:center;padding:130px 0}
+.final .box{padding:80px 30px;border-radius:32px;background:radial-gradient(700px 300px at 50% 0,rgba(123,92,255,.4),transparent 70%),linear-gradient(160deg,rgba(24,38,90,.95),rgba(9,14,36,.95));border:1px solid rgba(77,155,255,.4);position:relative;overflow:hidden;box-shadow:0 40px 120px rgba(47,111,237,.3)}
+.final h2{font-size:clamp(36px,5.4vw,70px);max-width:900px;margin:0 auto 18px}
+.final p{color:var(--mute);font-size:20px;max-width:640px;margin:0 auto 34px}
+.final .cta{justify-content:center;opacity:1;animation:none}
+.bolt{position:absolute;width:3px;height:140%;top:-20%;background:linear-gradient(transparent,var(--blue),transparent);filter:blur(1px);opacity:.5;animation:bolt 5s infinite}
+@keyframes bolt{0%,100%{opacity:0}10%{opacity:.8}20%{opacity:.1}30%{opacity:.7}40%,100%{opacity:0}}
+footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+
+/* ---------- reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.9,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}.hero h1 .line span{transform:none}.hero p.lead,.cta,.ticker{opacity:1}
+  .flip{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div><div class="bg-grid"></div><div class="cursor-glow" id="cg"></div>
+
+<nav id="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</a>
+  <div class="nav-links"><a href="#journey">Journey</a><a href="#calc">Live pricing</a><a href="#features">Features</a><a href="#approvals">Approvals</a><a href="#api">API</a><a href="#faq">FAQ</a></div>
+  <a class="btn btn-primary" href="#start">Get started</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill"><i>⚡</i> Per-risk pricing · authority-based approvals · English & Arabic</div>
+      <h1><span class="line"><span>Price every risk.</span></span><span class="line"><span class="grad">Approve with</span></span><span class="line"><span class="grad">confidence.</span></span></h1>
+      <p class="lead">Build commercial insurance products without code, quote them risk by risk, route approvals by real authority, and issue branded documents. Every number traceable to the cent.</p>
+      <div class="cta"><a class="btn btn-primary" href="#journey">Follow a quote's journey <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#calc">Try live pricing</a></div>
+      <div class="ticker" aria-live="off"><span class="dot"></span><div><b id="tkVal">OMR 0.000</b><small id="tkSub">Workmen's Compensation · priced live</small></div></div>
+    </div>
+    <div class="hero-art" id="heroArt">
+      <div class="shot" id="heroShot"><img src="assets/img/broker-quote.webp" alt="A priced quote with per-risk lines and the broker's commission" width="1600" height="1000" fetchpriority="high"></div>
+      <div class="float f1"><img src="assets/img/kpi-total.webp" alt="" width="334" height="112"></div>
+      <div class="float f2"><img src="assets/img/kpi-commission.webp" alt="" width="334" height="112"></div>
+      <div class="float f3 chip green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Discount · Volume discount<b>−15.552</b></div>
+      <div class="float f4 chip amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg>Referral: large payroll → senior underwriter</div>
+      <div class="float f5 chip red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Loading · Claims experience<b>internal</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marq-track" id="marq"></div></div>
+
+<section id="why"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Built for underwriters</span><h2>Everything between a rate sheet and a <span class="grad">bound policy</span></h2><p>One platform for the people who build products, the brokers who sell them, and the underwriters who decide. No spreadsheets, no e-mail threads, no rates nobody can explain.</p></div>
+  <div class="stats">
+    <div class="stat rv"><b data-n="13">0</b><span>field types in the form builder</span></div>
+    <div class="stat rv" style="--d:.06s"><b data-n="15">0</b><span>rating step types</span></div>
+    <div class="stat rv" style="--d:.12s"><b data-n="7">0</b><span>roles, each with exact access</span></div>
+    <div class="stat rv" style="--d:.18s"><b data-n="5">0</b><span>Gulf currencies, right decimals</span></div>
+    <div class="stat rv" style="--d:.24s"><b data-n="100">0</b><span>quotes per bulk API call</span></div>
+    <div class="stat rv" style="--d:.3s"><b data-n="0">0</b><span>lines of code to launch a product</span></div>
+  </div>
+</div></section>
+
+<section class="journey" id="journey">
+  <div class="j-pin" id="jPin"><div class="j-stage"><div class="wrap">
+    <div class="j-top"><span class="eyebrow">The journey</span><h2>From an empty system to a <span class="grad">bound policy</span></h2></div>
+    <div class="j-path" id="jPath"><svg viewBox="0 0 1000 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17 H1000" stroke="rgba(150,175,255,.2)" stroke-width="3" fill="none"/><path id="jFill" d="M0 17 H1000" stroke="url(#jg)" stroke-width="4" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><defs><linearGradient id="jg" x1="0" x2="1"><stop offset="0" stop-color="#4d9bff"/><stop offset=".6" stop-color="#7b5cff"/><stop offset="1" stop-color="#2fe0b0"/></linearGradient></defs></svg><div class="j-nodes" id="jNodes"></div></div>
+    <div class="j-body">
+      <div class="j-text" id="jText"></div>
+      <div class="j-visual"><div class="shot" id="jShot"></div><div id="jBadges"></div></div>
+    </div>
+    <div class="j-hint"><i></i>Keep scrolling to travel the journey, or click a step</div>
+  </div></div></div>
+</section>
+
+<section id="calc"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Live pricing</span><h2>Watch a price <span class="grad">take shape</span></h2><p>This is the real Workmen's Compensation tariff from the demo, running in your browser. Change the inputs, then flip between what a broker sees and what the underwriter sees.</p></div>
+  <div class="calc">
+    <div class="panel rv">
+      <div class="fld"><label for="cOcc">Occupation group</label><select id="cOcc"></select></div>
+      <div class="fld"><label for="cHc">Employees <output id="oHc"></output></label><input type="range" id="cHc" min="1" max="250" value="12"></div>
+      <div class="fld"><label for="cPay">Annual payroll (OMR) <output id="oPay"></output></label><input type="range" id="cPay" min="10000" max="900000" step="2000" value="144000"></div>
+      <div class="fld"><label for="cLoc">Main work location</label><select id="cLoc"><option value="1.00">Muscat</option><option value="1.05">Salalah</option><option value="1.10">Sohar</option><option value="1.00">Nizwa</option></select></div>
+      <div class="fld"><label for="cCl">Claims in the last 3 years <output id="oCl"></output></label><input type="range" id="cCl" min="0" max="8" value="0"></div>
+      <div class="fld"><label for="cQh">Total employees on the whole quote <output id="oQh"></output></label><input type="range" id="cQh" min="1" max="400" value="56"></div>
+      <label class="chk"><input type="checkbox" id="cHaz"> Hazardous materials on site</label>
+      <label class="chk"><input type="checkbox" id="cEl"> Employers' liability extension</label>
+      <div class="fld" style="margin-top:14px"><label for="cAdj">Underwriter adjustment <output id="oAdj"></output></label><input type="range" id="cAdj" min="-10" max="10" value="-5"></div>
+    </div>
+    <div class="panel glow rv" style="--d:.1s">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="seg" role="group" aria-label="Who is looking"><button aria-pressed="true" data-v="broker">Broker view</button><button aria-pressed="false" data-v="uw">Underwriter view</button></div>
+        <div style="text-align:end"><div style="color:var(--mute);font-size:13px;font-weight:600">Total payable</div><div class="big" id="cTotal">OMR 0.000</div></div>
+      </div>
+      <div id="wf"></div>
+      <div class="wf-note" id="wfNote"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Features</span><h2>Every capability, <span class="grad">one flip away</span></h2><p>Pick an area, then tap or hover a card to turn it over for the details. Everything here ships today.</p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tabhint">↻ Tap a card to flip it. Use Enter or Space on the keyboard.</div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section id="see"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Inside the product</span><h2>Real screens. <span class="grad">Real numbers.</span></h2><p>Nothing here is a mock-up. These are captures from the running application.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="approvals"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Approvals</span><h2>A quote finds its <span class="grad">approver</span></h2><p>Authority limits, referral rules, and optional four-eyes approval decide who sees what, automatically. Watch a quote travel.</p></div>
+  <div class="route">
+    <svg id="routeSvg" viewBox="0 0 820 520" role="img" aria-label="Animated diagram of how a quote is routed to an approver"></svg>
+    <div class="acc" id="accRoute"></div>
+  </div>
+</div></section>
+
+<section id="roles"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Roles</span><h2>Seven roles. <span class="grad">Exactly the access the job needs.</span></h2><p>Flip a card to see what each person can do, and what stays hidden from them.</p></div>
+  <div class="roles" id="rolesGrid"></div>
+</div></section>
+
+<section id="docs"><div class="wrap docgrid">
+  <div class="paper rv" id="paper"><img src="assets/img/quote-pdf.webp" alt="A branded quote document with logo, schedule, totals and an official stamp" width="900" height="1273" loading="lazy"><div class="wm">NOT APPROVED</div><div class="stamp"><span>APPROVED<br>UNDERWRITING</span></div></div>
+  <div>
+    <div class="sec-head rv" style="margin-bottom:30px"><span class="eyebrow">Documents</span><h2>Branded quotes that look <span class="grad">official</span></h2><p>Design the quote document once: logo, colours, contact lines, signature, stamps, and fine print. Approved quotes get the stamp; everything else is watermarked.</p></div>
+    <div class="checks">
+      <div class="rv"><b>✓</b><span><strong>Document designer with live preview</strong>Logo, accent and divider colours, header lines, footer, page numbers.</span></div>
+      <div class="rv" style="--d:.08s"><b>✓</b><span><strong>Official stamps and signature</strong>Up to three stamps, positioned and sized. Show them on approved quotes only.</span></div>
+      <div class="rv" style="--d:.16s"><b>✓</b><span><strong>Fine print and wording</strong>Regulatory text per insurer, and terms per product.</span></div>
+      <div class="rv" style="--d:.24s"><b>✓</b><span><strong>Policy-ready record</strong>Bound quotes export one JSON record for your policy system, plus Excel for the schedule.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="api"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">API</span><h2>Quote from <span class="grad">your own systems</span></h2><p>Three calls cover the daily work: create a quote, create up to a hundred in bulk, and fetch the quote document. A built-in tester fills in a valid body for any product.</p></div>
+  <div class="apigrid">
+    <div>
+      <div class="ops">
+        <div class="op rv"><span class="m">POST</span><div><strong>Create a quote</strong><br><code>/api/v1/quotes</code></div></div>
+        <div class="op rv" style="--d:.08s"><span class="m">POST</span><div><strong>Create quotes in bulk</strong><br><code>/api/v1/quotes/bulk</code></div></div>
+        <div class="op rv" style="--d:.16s"><span class="m get">GET</span><div><strong>Get a quote document</strong><br><code>/api/v1/quotes/{id}/pdf</code></div></div>
+      </div>
+      <div class="shot rv" style="--d:.2s"><img src="assets/img/api-tester.webp" alt="The API tester: choose a call, paste a key, pick a product, and send a valid body" width="1360" height="1500" loading="lazy" style="object-fit:cover;object-position:top;max-height:430px;width:100%"></div>
+    </div>
+    <div class="term rv" style="--d:.1s"><div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-inline-start:8px">POST /api/v1/quotes · Idempotency-Key: 65b5…</span></div><pre id="term" aria-label="Example API request and response"></pre></div>
+  </div>
+</div></section>
+
+<section id="platform"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Platform</span><h2>Made for the <span class="grad">Gulf</span>. Runs anywhere.</h2></div>
+  <div class="plat">
+    <div class="panel rv"><h3 style="font-size:24px;margin-bottom:6px">English and Arabic</h3><p style="color:var(--mute);margin-bottom:16px">The whole interface flips to right-to-left. Click to see it.</p>
+      <div class="seg" role="group" aria-label="Language"><button aria-pressed="true" data-l="en">English</button><button aria-pressed="false" data-l="ar">العربية</button></div>
+      <div class="lang" id="lang" style="margin-top:16px"></div></div>
+    <div class="panel rv" style="--d:.08s"><h3 style="font-size:24px;margin-bottom:6px">Five currencies</h3><p style="color:var(--mute);margin-bottom:12px">Each with the right number of decimals, rounded the way you choose.</p><div class="cur" id="cur"></div>
+      <h3 style="font-size:24px;margin:26px 0 6px">Single insurer or many</h3><p style="color:var(--mute)">The super admin chooses at setup. In multi-tenant mode every insurer is isolated: products, tables, users, quotes, and audit trail.</p></div>
+    <div class="panel rv" style="--d:.16s"><h3 style="font-size:24px;margin-bottom:6px">Install it your way</h3><p style="color:var(--mute);margin-bottom:12px">Node.js and MySQL 8. A guided setup wizard writes the configuration and creates the first accounts.</p><div class="os"><span>RHEL / Rocky</span><span>Ubuntu</span><span>macOS</span><span>Windows (testing)</span><span>Docker</span></div>
+      <h3 style="font-size:24px;margin:26px 0 6px">Secure by design</h3><p style="color:var(--mute)">Argon2id passwords, authenticator-app MFA, rotating sessions, hashed API keys, and a tamper-evident audit trail.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap two">
+  <div><div class="sec-head rv" style="margin-bottom:30px"><span class="eyebrow">Roadmap</span><h2>What's next, <span class="grad">honestly</span></h2><p>The core quote-to-bind journey is complete. Here is what is planned.</p></div><div class="acc" id="accRoad"></div></div>
+  <div><div class="sec-head rv" style="margin-bottom:30px"><span class="eyebrow">FAQ</span><h2>Questions, <span class="grad">answered</span></h2><p>Short answers to the things people ask first.</p></div><div class="acc" id="accFaq"></div></div>
+</div></section>
+
+<section class="final" id="start"><div class="wrap"><div class="box">
+  <span class="bolt" style="left:12%"></span><span class="bolt" style="left:50%;animation-delay:1.7s"></span><span class="bolt" style="left:86%;animation-delay:3.1s"></span>
+  <span class="eyebrow">Ready when you are</span>
+  <h2 style="margin-top:16px">Turn your tariff into a <span class="grad">living product</span></h2>
+  <p>Install it in an afternoon, load your rate tables, and watch your first quote move from broker to bound policy.</p>
+  <div class="cta"><a class="btn btn-primary" href="#journey">Replay the journey</a><a class="btn btn-ghost" href="#features">Explore every feature</a></div>
+</div></div></section>
+
+<footer><div class="wrap foot"><div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</div><span>Sample rates are illustrative. Screens shown are from the running application.</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=(v,d=3)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- nav + cursor glow */
+const nav=$('#nav'); addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
+const cg=$('#cg'); addEventListener('pointermove',e=>{cg.style.opacity=1;cg.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+
+/* ---------- reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(n=>io.observe(n));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const to=+e.target.dataset.n;if(reduce||to===0){e.target.textContent=to;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+$$('[data-n]').forEach(n=>cio.observe(n));
+
+/* ---------- marquee */
+const MQ=['Rating tables','Form builder','Rating steps','Test bench','Maker-checker','Per-risk pricing','Bulk upload','Authority limits','Second approver','Quote documents','Official stamps','Commission','Audit trail','Idempotent API','Webhooks','English · العربية','OMR · AED · SAR · KWD · BHD'];
+$('#marq').innerHTML=[...MQ,...MQ].map(t=>`<span><i></i>${t}</span>`).join('');
+
+/* ---------- hero ticker (real quotes from the demo run) */
+const TK=[['Al Noor Trading LLC · 5 occupation groups',2097.625,'OMR'],['Dhofar Build Co · referred to a senior underwriter',45681.151,'OMR'],['Sample Trading LLC · clerical, drivers',257.217,'OMR'],['Al Noor Trading LLC · renewal, 5 groups',2713.464,'OMR']];
+let tk=0,cur=0;const tkV=$('#tkVal'),tkS=$('#tkSub');
+function tick(){const [s,v,c]=TK[tk%TK.length];tk++;tkS.textContent=s;const from=cur,t0=performance.now(),dur=reduce?1:1300;(function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);cur=from+(v-from)*e;tkV.textContent=c+' '+fmt(cur);if(p<1)requestAnimationFrame(f)})(t0)}
+setTimeout(tick,900);setInterval(tick,4200);
+
+/* ---------- hero tilt */
+const hs=$('#heroShot'),ha=$('#heroArt');
+if(!reduce&&matchMedia('(hover:hover)').matches){ha.addEventListener('pointermove',e=>{const r=ha.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hs.style.transform=`rotateY(${-12+x*10}deg) rotateX(${6-y*8}deg)`});ha.addEventListener('pointerleave',()=>hs.style.transform='')}
+
+/* ---------- sparks (electric network) */
+(function(){const c=$('#sparks'),x=c.getContext('2d');let w,h,pts=[],run=true,dpr=Math.min(2,devicePixelRatio||1);
+function size(){w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);pts=Array.from({length:Math.round(Math.min(70,w/16))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+addEventListener('resize',size);size();
+new IntersectionObserver(es=>run=es[0].isIntersecting).observe(c);
+let mx=-999,my=-999;addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+function f(){if(run&&!reduce){x.clearRect(0,0,w,h);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.strokeStyle=`rgba(90,150,255,${(1-d/150)*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+const dm=Math.hypot(a.x-mx,a.y-my);if(dm<190){x.strokeStyle=`rgba(47,224,176,${(1-dm/190)*.7})`;x.lineWidth=1.4;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}
+x.fillStyle='rgba(160,200,255,.8)';x.beginPath();x.arc(a.x,a.y,1.8,0,7);x.fill()}}requestAnimationFrame(f)}f()})();
+
+/* ---------- the journey */
+const STEPS=[
+ {k:'Set up',who:['Super admin · Insurer admin','#9a8cff','S'],t:'Launch your platform in minutes',p:'A guided setup creates the super admin and the insurer. Then the admin shapes the rules and the look.',img:'designer',b:['One insurer or multi-tenant, chosen at setup','Approval policy, SLAs, maker-checker, commission visibility','Document designer: logo, colours, stamps, fine print','Broker agencies, users, roles, authority limits'],badge:'Branded in one screen'},
+ {k:'Build',who:['Underwriter · Product manager','#2fe0b0','N'],t:'Build the product, no developer needed',p:'Rating tables, forms and an ordered list of rating steps. Test it live before anyone else sees it.',img:'steps',b:['Lookup, range and matrix tables with overlap and gap checks','13 field types with conditional logic and live preview','15 step types: loadings in red, discounts in green','Test bench with a full step-by-step trace'],badge:'Loadings red · discounts green'},
+ {k:'Release',who:['Senior underwriter','#ffbf5a','S'],t:'Publish with a second pair of eyes',p:'Whoever edits a version can never publish it. Saved scenarios must pass, and table versions are pinned.',img:'testbench',b:['Draft → in review → published → retired','Saved scenarios run before every publish','Effective dates and pinned table versions','Quotes always reprice identically, years later'],badge:'Maker-checker'},
+ {k:'Quote',who:['Broker','#4d9bff','M'],t:'Quote one risk or hundreds',p:'A spreadsheet-style grid validates every cell as it is typed, and the price updates live.',img:'risks-grid',b:['Per-risk pricing, grouped on one quote','Paste from Excel, or import an Excel / CSV file','Cells explain themselves when they are wrong','Brokers see their commission, never the loadings'],badge:'Live price as you type'},
+ {k:'Approve',who:['Underwriter · Senior underwriter','#ffbf5a','N'],t:'The right person decides',p:'Authority limits and referral rules route each quote. Every decision is recorded, with reasons.',img:'uw-review',b:['Claim, adjust the price, approve, return, reject, escalate','Per-currency authority limits per person','Optional second approver per product','SLA reminders and automatic escalation'],badge:'Approve · Return · Reject · Escalate'},
+ {k:'Issue',who:['Broker','#4d9bff','M'],t:'A branded document, then bind',p:'The approved quote gets its official stamp. When the client accepts, one click binds it.',img:'bound',b:['PDF with your logo, schedule, totals and stamp','Not-approved watermark until a decision is made','Policy-ready JSON record for your policy system','Full history: who did what, and when'],badge:'Bound · policy-ready'},
+ {k:'Renew',who:['Broker','#4d9bff','M'],t:'Renew and change with a click',p:'Clone a bound quote into a draft, add or remove occupation groups, update payroll, and price again.',img:'referral',b:['Clone for renewal or re-quote','Add, remove or change risks before submitting','Fresh price on the version in force','Large or unusual risks refer automatically'],badge:'Referral rules at work'},
+ {k:'Oversee',who:['Auditor · Admin','#ff7a9c','A'],t:'See everything. Change nothing.',p:'Dashboards, a tamper-evident audit trail, and an API for everything your other systems need.',img:'audit',b:['Audit log chained entry to entry','Dashboards for pipeline and underwriting health','Scoped API keys, webhooks, idempotency','Everything in the app is also in the API'],badge:'Tamper-evident audit trail'}];
+const jn=$('#jNodes'),jt=$('#jText'),js=$('#jShot'),jb=$('#jBadges');
+STEPS.forEach((s,i)=>{
+ jn.insertAdjacentHTML('beforeend',`<button class="j-node" style="left:${i/(STEPS.length-1)*100}%;position:absolute" data-i="${i}" aria-label="${s.k}"><i>${i+1}</i><em>${s.k}</em></button>`);
+ jt.insertAdjacentHTML('beforeend',`<div class="j-step" data-i="${i}"><div class="who" style="border-color:${s.who[1]}88;color:${s.who[1]}"><b style="background:${s.who[1]}">${s.who[2]}</b>${s.who[0]}</div><h3>${s.t}</h3><p>${s.p}</p><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
+ js.insertAdjacentHTML('beforeend',`<img src="assets/img/${s.img}.webp" alt="${s.k}: ${s.t}" loading="${i<2?'eager':'lazy'}" data-i="${i}">`);
+ jb.insertAdjacentHTML('beforeend',`<div class="j-badge" data-i="${i}" style="left:${i%2?'auto':'-26px'};right:${i%2?'-26px':'auto'};bottom:${i%3?'26px':'auto'};top:${i%3?'auto':'24px'}">${s.badge}</div>`);
+});
+const jPin=$('#jPin'),fill=$('#jFill'),nodes=$$('.j-node'),stepsEl=$$('.j-step'),imgs=$$('#jShot img'),bads=$$('.j-badge');let act=-1;
+function setActive(i){if(i===act)return;act=i;nodes.forEach((n,k)=>{n.classList.toggle('active',k===i);n.classList.toggle('done',k<i)});stepsEl.forEach((n,k)=>n.classList.toggle('on',k===i));imgs.forEach((n,k)=>n.classList.toggle('on',k===i));bads.forEach((n,k)=>n.classList.toggle('on',k===i))}
+function jScroll(){if(innerWidth<=980)return;const r=jPin.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));fill.style.strokeDashoffset=1-p;setActive(Math.min(STEPS.length-1,Math.floor(p*STEPS.length*.999)))}
+addEventListener('scroll',jScroll,{passive:true});addEventListener('resize',jScroll);jScroll();setActive(0);
+nodes.forEach(n=>n.addEventListener('click',()=>{const i=+n.dataset.i,total=jPin.offsetHeight-innerHeight;scrollTo({top:jPin.offsetTop+total*(i+.5)/STEPS.length,behavior:reduce?'auto':'smooth'})}));
+
+/* ---------- calculator (the demo Workmen's Compensation tariff) */
+const OCC=[['CLERK','Clerical / office staff',.15],['SALES','Sales and shop assistants',.25],['DRIVER','Drivers (light vehicles)',1.10],['CLEANER','Cleaners and caretakers',.80],['FACTORY','Factory operatives',1.60],['ELECTRICIAN','Electricians',1.85],['WELDER','Welders and fabricators',2.40],['MASON','Masons and carpenters',2.60],['CONS_LAB','Construction labourers',3.20],['OIL_FIELD','Oilfield operatives',3.80],['SCAFFOLD','Scaffolders',4.10]];
+$('#cOcc').innerHTML=OCC.map(o=>`<option value="${o[2]}">${o[1]} · ${o[2].toFixed(2)} per 100</option>`).join('');
+const r3=v=>Math.round(v*1000+(v>=0?1e-7:-1e-7))/1000;
+const expF=c=>c===0?.9:c<=2?1:c<=5?1.2:1.5, volD=h=>h>=200?12:h>=50?8:h>=10?5:0;
+let view='broker';
+function calc(){
+ const rate=+$('#cOcc').value,hc=+$('#cHc').value,pay=+$('#cPay').value,loc=+$('#cLoc').value,cl=+$('#cCl').value,qh=Math.max(hc,+$('#cQh').value),haz=$('#cHaz').checked,el=$('#cEl').checked,adj=+$('#cAdj').value;
+ $('#oHc').textContent=hc;$('#oPay').textContent=pay.toLocaleString('en-US');$('#oCl').textContent=cl;$('#oQh').textContent=qh;$('#oAdj').textContent=(adj>0?'+':'')+adj+'%';
+ $$('input[type=range]').forEach(r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'));
+ const rows=[];let run=r3(pay*rate/100);const basic=run;
+ rows.push({l:'Basic premium',v:basic,a:0,b:basic,c:'#4d9bff'});
+ const mk=(label,pct,hidden,cond)=>{if(!cond||Math.abs(pct)<1e-9)return;const d=r3(run*pct/100);rows.push({l:label,v:d,a:run,b:run+d,c:d<0?'#35d58b':'#ff5d73',h:hidden});run=r3(run+d)};
+ mk('Claims experience',(expF(cl)-1)*100,true,true);
+ mk('Hazardous materials',15,true,haz);mk('Location',(loc-1)*100,true,loc!==1);mk('Volume discount',-volD(qh),false,volD(qh)>0);mk("Employers' liability",7.5,false,el);
+ if(run<25){const d=r3(25-run);rows.push({l:'Minimum premium top-up',v:d,a:run,b:25,c:'#ff5d73',h:false});run=25}
+ mk('Underwriter adjustment',adj,true,adj!==0);
+ const prem=run,fee=2,vat=r3((prem+fee)*.05),total=r3(prem+fee+vat),comm=r3(prem*.10);
+ return {rows,prem,fee,vat,total,comm,basic};
+}
+function renderCalc(){
+ const c=calc();const wf=$('#wf');
+ // broker view folds hidden lines into the basic premium
+ let rows=c.rows.map(r=>({...r}));
+ if(view==='broker'){let fold=0;rows=rows.filter(r=>{if(r.h){fold+=r.v;return false}return true});rows[0].v=r3(rows[0].v+fold);rows[0].b=rows[0].v;let run=rows[0].v;rows.slice(1).forEach(r=>{r.a=run;r.b=run+r.v;run=r3(run+r.v)})}
+ const prem=c.prem;rows.push({l:'Premium',v:prem,a:0,b:prem,c:'#ffffff',t:1});rows.push({l:'Policy fee',v:c.fee,a:prem,b:prem+c.fee,c:'#ff5d73'});rows.push({l:'VAT 5%',v:c.vat,a:prem+c.fee,b:prem+c.fee+c.vat,c:'#ff5d73'});rows.push({l:'Total payable',v:c.total,a:0,b:c.total,c:'#ffffff',t:1});rows.push({l:'Broker commission (10%)',v:c.comm,a:0,b:c.comm,c:'#ffd166'});
+ const max=Math.max(...rows.map(r=>Math.max(r.a,r.b)),1);
+ // keep a stable DOM so bars animate
+ const sig=rows.map(r=>r.l).join('|');
+ if(wf.dataset.sig!==sig){wf.dataset.sig=sig;wf.innerHTML=rows.map((r,i)=>`<div class="wf-row" data-i="${i}"><div>${r.l}${r.h?'<span class="tag">UW ONLY</span>':''}</div><div class="wf-rail"><div class="wf-bar"></div></div><div class="wf-val"></div></div>`).join('')}
+ $$('.wf-row',wf).forEach((el,i)=>{const r=rows[i];const lo=Math.min(r.a,r.b),w=Math.abs(r.b-r.a);const bar=$('.wf-bar',el);bar.style.left=(lo/max*100)+'%';bar.style.width=Math.max(.8,w/max*100)+'%';bar.style.background=`linear-gradient(90deg,${r.c},${r.c}bb)`;bar.style.boxShadow=`0 0 18px ${r.c}66`;const v=$('.wf-val',el);v.textContent=(r.v<0?'−':(!r.t&&i>0&&r.c==='#ff5d73'?'+':''))+fmt(Math.abs(r.v));v.style.color=r.c});
+ $('#cTotal').textContent='OMR '+fmt(c.total);
+ $('#wfNote').innerHTML=view==='broker'?'<b>Broker view.</b> The experience credit, location and hazard loadings, and the underwriter\'s adjustment are folded into the basic premium. The broker can explain the price without exposing the underwriting. Commission stays visible.':'<b>Underwriter view.</b> Every line is visible, tagged <span class="tag">UW ONLY</span> where a broker would never see it. Each one traces to a table row and a formula.';
+}
+$$('#calc input,#calc select').forEach(e=>e.addEventListener('input',renderCalc));
+$$('.seg button[data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;$$('.seg button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCalc()}));
+renderCalc();
+
+/* ---------- features: tabs + flip cards */
+const IC={
+ table:'<path d="M3 5h18v14H3zM3 10h18M9 5v14"/>',form:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h4"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',flask:'<path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-6-10V3"/>',git:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6h4a4 4 0 0 1 4 4v0"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.5 3 6"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-1.7 3-1.7s3 .7 3 1.7-1.3 1.7-3 1.7-3 .7-3 1.7 1.3 1.7 3 1.7 3-.7 3-1.7"/>',doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',stamp:'<path d="M8 21h8M5 17h14v-3a4 4 0 0 0-4-4h-1V7a2 2 0 1 0-4 0v3H9a4 4 0 0 0-4 4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',hook:'<path d="M4 12a8 8 0 1 0 8-8M12 4v4M4 4l4 4"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',server:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',chart:'<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',swap:'<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const CAT=[
+ {id:'build',name:'Build products',c:'#2fe0b0',f:[
+  ['table','Rating tables','Lookup, range and matrix tables','Three table types',['Overlap and gap checks on ranges','Paste from Excel, or import Excel / CSV','Unit-test panel beside the grid','Versioned, and pinned by each product']],
+  ['form','Form builder','Drag fields into sections','13 field types',['Text, long text, e-mail, phone, numbers, currency, percentage, date','Select, multi-select and yes / no','Options read from a rating table','Live preview with the real logic']],
+  ['bolt','Rating steps','15 step types, run in order','From lookup to decline',['Rate, loading, discount, cap, fee, tax, commission','Aggregate across risks (total headcount)','Referral and decline rules','Internal or visible to brokers']],
+  ['list','Formula language','Sandboxed expressions','Never runs arbitrary code',['IF, AND, OR, MIN, MAX, ROUND, AGE, DATEDIFF','LOOKUP, RANGE and MATRIX straight from tables','Autocomplete for fields and tables','Checked before publish']],
+  ['flask','Test bench','Price a sample, see every step','Live and traceable',['Table row matched, formula run, premium so far','Edits reprice as you type','Save any sample as a scenario','Try before anyone depends on it']],
+  ['check','Test scenarios','Saved inputs with expected results','A safety net',['Run automatically before each publish','Stops a rate edit silently breaking pricing','Accept new expected values deliberately','Visible pass / fail history']],
+  ['git','Versioning','Draft, review, publish, retire','A clean release path',['Effective dates and release notes','Table versions pinned at publish','Checksummed configuration','Old quotes reprice exactly as issued']],
+  ['users','Maker-checker','Editor is never the publisher','Four eyes on rates',['Enforced per insurer','Submit for review, return with reason','Senior underwriter publishes','Switchable in settings']],
+  ['copy','Reuse and share','Clone, export, import','Move products fast',['Export a product as JSON, import it elsewhere','Start a new version from any version','Release to all brokers or chosen ones','Assign underwriters per product']]]},
+ {id:'quote',name:'Quote',c:'#4d9bff',f:[
+  ['coin','Per-risk pricing','Each risk priced on its own','Summed on one quote',['Minimums, loadings and discounts per risk','Fees, tax and commission per risk','Totals stored per risk and per quote','Aggregates (like total headcount) across risks']],
+  ['check','Live validation','Same engine in browser and server','No surprises',['Every cell checks as you type','Plain-language errors, also in Arabic','Conditional fields appear and vanish','Server repeats the checks identically']],
+  ['grid','Risk grid','Works like a spreadsheet','Fast for big schedules',['Paste rows straight from Excel','Duplicate and delete rows','Paging for long lists','Limits enforced as you add']],
+  ['up','Excel and CSV import','Template, fill, import','Into the grid or a bulk job',['Template generated from the product','Dropdowns and instructions inside','Labels mapped to codes automatically','Overflow and duplicate policies']],
+  ['list','Bulk upload','Thousands of rows, one report','Validated in the background',['Row-by-row report before saving','Error file returns as Excel','Priced results export to Excel','Nothing saved until you confirm']],
+  ['eye','Broker-safe view','Commission yes, loadings no','Explain the price, protect the underwriting',['Hidden loadings fold into the basic premium','Discounts and fees stay visible','Commission switchable per insurer','Underwriters see every line']],
+  ['clock','Quote lifecycle','Draft to bound, expired or withdrawn','Every state tracked',['Immutable revisions with frozen inputs','Refresh price, clone, reopen','Comments and attachments','History of every action']],
+  ['shield','Reproducible prices','Same inputs, same answer','Always',['Exact decimal arithmetic, no floating point','Age measured from the cover start date','Product and table versions recorded','Re-price any revision on demand']]]},
+ {id:'approve',name:'Approve',c:'#ffbf5a',f:[
+  ['shield','Authority limits','Per person, per currency','Premium, sum insured, adjustment %',['Checked every time','Self-approval blocked','Senior roles without a cap','Visible in the user profile']],
+  ['git','Approval chain','Routed by amount','First level that covers it',['Thresholds by premium and sum insured','Different chain per product','Auto-approve small clean quotes (optional)','Escalate on demand']],
+  ['bolt','Referral and decline rules','Let the product decide','Refer, escalate or decline',['A large payroll refers to an underwriter','Over 500 employees goes to a senior','Offshore diving declines outright','Reasons shown to everyone involved']],
+  ['users','Second approver','Optional four-eyes','Enabled per product',['Available only if the insurer allows it','Set an amount above which it applies','A different person, always','Recorded in the history']],
+  ['clock','SLA and escalation','Deadlines that act','Reminder, then escalation',['Targets for underwriters and seniors','Reminder at a percentage of the window','Automatic escalation when overdue','Queue shows age and due time']],
+  ['swap','Adjust, return, reject','Decide with a reason','Every outcome recorded',['Adjust price within your limit','Return to the broker for changes','Reject with a reason','Claim or delegate a quote']],
+  ['eye','Full trace','Why is the price what it is?','Step by step',['Table row and formula per step','Premium after each step','Underwriter-only tab','Evidence for audits']]]},
+ {id:'issue',name:'Issue and earn',c:'#ff7a9c',f:[
+  ['doc','Document designer','Your look, per insurer','Live preview',['Logo left, centre or right','Accent, divider and text colours','Contact lines, footer, page numbers','Applies to every new document']],
+  ['stamp','Stamps and signature','Official, but only when approved','Up to three stamps',['PNG or JPEG upload','Position and size','Approved only, or every quote','Signature block with name and title']],
+  ['lock','Watermark and fine print','Unapproved quotes say so','Regulatory wording',['Custom watermark text','Fine print on the page','Terms per product','Footer on every page']],
+  ['coin','Commission','A step in the product','Per risk, summed per quote',['Rate set by the product','Follows underwriter adjustments','Visible to the broker if allowed','In Excel exports and the policy record']],
+  ['copy','Bind and renew','One click to bind','Clone to renew',['Policy-ready JSON record','Clone a bound quote into a draft','Change members, then price again','Previous quote stays untouched']],
+  ['chart','Dashboards','Pipeline at a glance','Per role',['Quotes by status','Premium by product','Underwriting health: overdue, SLA breaches','Recent quotes and approvals queue']]]},
+ {id:'integrate',name:'API and webhooks',c:'#7b5cff',f:[
+  ['key','Scoped API keys','Least privilege by default','Live and test keys',['Product allow-list and IP / CIDR allow-list','Expiry and rotation with a grace period','Per-minute rate limit and monthly quota','Test keys create sandbox quotes']],
+  ['bolt','API tester','Try a valid call in seconds','Three calls, one screen',['Create a quote, create in bulk, get a document','Paste a key, pick a product','Valid body filled in for you','curl and JavaScript snippets']],
+  ['list','Bulk quotes by JSON','Up to 100 per call','Each quote independent',['One bad quote never stops the rest','Per-quote result with id and price','Your reference stored per quote','Larger batches by file upload']],
+  ['doc','Quote documents by id','Fetch the PDF','With your branding',['Stamp once approved','Watermark before approval','Same file the broker sees','One scope away']],
+  ['hook','Webhooks','Events that reach you','Signed and retried',['HMAC signature with a timestamp','Retries with back-off','Delivery log with replay','Quote lifecycle events']],
+  ['shield','Safe by default','Idempotent and consistent','Built for retries',['Idempotency-Key on creates','Uniform error shape','Cursor pagination','OpenAPI 3.1 with interactive docs']]]},
+ {id:'platform',name:'Platform and security',c:'#4de0ff',f:[
+  ['globe','English and Arabic','Full right-to-left layout','Language toggle',['Every screen translated','Option labels in both languages','Per-user language','Dark and light themes']],
+  ['coin','Five currencies','OMR, AED, SAR, KWD, BHD','Correct decimals',['Three decimals for rial and dinars','Two for dirham and riyal','Rounding rule per product','Authority limits per currency']],
+  ['users','Single or multi-tenant','Chosen at setup','Isolated insurers',['Products, tables, users, quotes separated','Switch back while at most one insurer','Brokers scoped to their agency','Sub-agencies supported']],
+  ['lock','Sign-in security','Modern by default','Argon2id',['Authenticator-app MFA','Lockout after repeated failures','Rotating sessions with replay detection','Password rules enforced']],
+  ['shield','Roles and permissions','Seven built-in roles','Custom roles too',['Clone a role and trim it','Permissions grouped by area','Per-organisation scoping','Auditor sees all, changes nothing']],
+  ['eye','Audit trail','Tamper-evident','Chained entries',['Every sensitive action recorded','Hash of the previous entry','Retention you control','Searchable by user and action']],
+  ['server','Runs anywhere','Linux, macOS, Windows, Docker','Node.js and MySQL 8',['Guided setup wizard','systemd unit and nginx config included','Backup script included','Health endpoint for monitoring']],
+  ['mail','Notifications','In-app, with optional e-mail','No lost approvals',['Queue badges and bell','SMTP when you configure it','Reminders and escalations','Webhook events for your own tools']]]}];
+const tabs=$('#tabs'),cards=$('#cards');let tabId='build';
+CAT.forEach(c=>tabs.insertAdjacentHTML('beforeend',`<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id===tabId}">${c.name}<small>${c.f.length}</small></button>`));
+function showTab(id){tabId=id;$$('.tab',tabs).forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));const c=CAT.find(x=>x.id===id);
+ cards.innerHTML=c.f.map((f,i)=>`<button class="flip" style="--i:${i};--c:${c.c}" aria-pressed="false" aria-label="${f[1]}: flip for details"><div class="flip-in"><div class="face front"><div class="ico">${svg(f[0])}</div><h4>${f[1]}</h4><p>${f[2]}</p><span class="more">Flip for details ↻</span></div><div class="face back"><h4 style="font-size:19px;margin-bottom:4px">${f[1]}</h4><h5>${f[3]}</h5><ul>${f[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></button>`).join('');
+ $$('.flip',cards).forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')))}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showTab(b.dataset.id)});showTab('build');
+
+/* ---------- gallery */
+const GAL=[['steps','Rating steps','Loadings in red, discounts in green, internal lines tagged.'],['testbench','Test bench','Every step traced, live, as you type.'],['uw-review','Underwriter review','Adjust, approve, return, reject or escalate.'],['referral','Referral rules','Large risks routed to a senior underwriter.'],['designer','Document designer','Logo, stamps, colours and fine print, previewed live.'],['form-builder','Form builder','Thirteen field types and conditional logic.'],['approval-chain','Approval chain','Thresholds by premium and sum insured.'],['authority','Authority limits','Per person, per currency.'],['dashboard','Dashboard','Pipeline and underwriting health.'],['audit','Audit log','Every sensitive action, chained.']];
+$('#gal').innerHTML=GAL.map(g=>`<figure class="slide" style="margin:0"><div class="shot"><img src="assets/img/${g[0]}.webp" alt="${g[1]}" loading="lazy" width="1600" height="1000"></div><h4>${g[1]}</h4><p>${g[2]}</p></figure>`).join('');
+
+/* ---------- approvals diagram */
+(function(){
+ const s=$('#routeSvg'),NS='http://www.w3.org/2000/svg';
+ const N=[['Broker submits','Quote is frozen',92,260,'#4d9bff'],['Rules check','Referral · limits',292,260,'#7b5cff'],['Underwriter','Within authority',500,120,'#2fe0b0'],['Senior underwriter','Large or escalated',500,400,'#ffbf5a'],['Second approver','Optional · per product',724,120,'#d58cff'],['Approved','Document · stamp',724,260,'#35d58b'],['Returned / rejected','With a reason',724,420,'#ff5d73']];
+ const E=[[0,1],[1,2],[1,3],[2,4],[2,5],[4,5],[3,5],[3,6]];
+ const pos=N.map(n=>({x:n[2],y:n[3]}));
+ let h='';
+ E.forEach((e,i)=>{const a=pos[e[0]],b=pos[e[1]],mx=(a.x+b.x)/2;h+=`<path id="e${i}" d="M${a.x+74},${a.y} C${mx+30},${a.y} ${mx-30},${b.y} ${b.x-74},${b.y}" fill="none" stroke="${N[e[1]][4]}" stroke-opacity=".6" stroke-width="2.4" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>`});
+ N.forEach((n,i)=>{h+=`<g transform="translate(${n[2]-74},${n[3]-33})"><rect width="148" height="66" rx="16" fill="#0c1534" stroke="${n[4]}" stroke-width="2"/><rect width="148" height="66" rx="16" fill="${n[4]}" opacity=".08"/><text x="74" y="28" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14.5">${n[0]}</text><text x="74" y="48" text-anchor="middle" fill="#a4b3d9" font-family="Bricolage Grotesque,sans-serif" font-size="11.5">${n[1]}</text></g>`});
+ // travelling quotes
+ const routes=[[0,1,2,5],[0,1,3,5],[0,1,2,4,5],[0,1,3,6]];
+ h+='<g id="dots"></g>';
+ s.innerHTML=h;
+ const path=i=>$('#e'+i,s);const edgeIdx=(a,b)=>E.findIndex(e=>e[0]===a&&e[1]===b);
+ const dots=$('#dots',s);let t0=performance.now();
+ const mkDot=c=>{const d=document.createElementNS(NS,'circle');d.setAttribute('r',7);d.setAttribute('fill','#fff');d.style.filter=`drop-shadow(0 0 8px ${c})`;dots.appendChild(d);return d};
+ const D=routes.map((r,i)=>({r,d:mkDot(N[r[r.length-1]][4]),off:i*1.7}));
+ function frame(t){if(!reduce){const T=(t-t0)/1000;D.forEach(o=>{const segs=o.r.slice(1).map((n,k)=>edgeIdx(o.r[k],n)),dur=1.5*segs.length+1.2,p=((T+o.off)%dur);const si=Math.floor(p/1.5);if(si>=segs.length){o.d.setAttribute('opacity',0);return}const pe=path(segs[si]);if(!pe)return;const L=pe.getTotalLength(),q=(p-si*1.5)/1.5,pt=pe.getPointAtLength(L*Math.min(1,q));o.d.setAttribute('cx',pt.x);o.d.setAttribute('cy',pt.y);o.d.setAttribute('opacity',1)})}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+})();
+
+/* ---------- accordions */
+function acc(el,items,open=0){el.innerHTML=items.map((it,i)=>`<div class="acc-item${i===open?' open':''}"><button class="acc-btn" aria-expanded="${i===open}"><span>${it[0]}</span><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="acc-panel"><div><div class="in">${it[1]}</div></div></div></div>`).join('');
+ $$('.acc-btn',el).forEach(b=>b.addEventListener('click',()=>{const item=b.parentElement,o=!item.classList.contains('open');item.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}))}
+acc($('#accRoute'),[
+ ['Who sees a quote first?','<p>The first approval level whose limits cover the quote: its total premium and its total sum insured. Each product defines its own chain, for example underwriters up to a premium amount, then senior underwriters.</p>'],
+ ['What is a referral?','<p>A rule written into the product. For example, a payroll above a threshold refers the quote to an underwriter, and a very large headcount escalates it to a senior. The reason is shown to everyone who handles the quote.</p>'],
+ ['Can a decision be questioned?','<p>Every decision is recorded with its author, time and comment. Return, reject and escalate require a reason, and the full step-by-step calculation stays attached to the quote.</p>'],
+ ['What about four-eyes approval?','<p>Switch on a second approver for a product and set an amount above which a different person must confirm. The insurer must allow it in settings first. Nobody can ever approve a quote they created.</p>'],
+ ['What if nobody acts?','<ul><li>A reminder goes out at a set share of the deadline</li><li>When the deadline passes, the quote escalates automatically</li><li>Quotes that are never accepted expire on their own</li></ul>']
+]);
+acc($('#accRoad'),[
+ ['Mid-term endorsements <span class="badge-next">NEXT</span>','<p>Adding and removing members on a bound policy, with a premium adjustment. Today the clone-and-reprice route covers changes at renewal, and quotes can be edited before binding.</p>'],
+ ['Commission statements and payouts <span class="badge-next">NEXT</span>','<p>Commission is calculated precisely per risk and per quote today, and exported. Statements and payment runs are planned.</p>'],
+ ['Single sign-on <span class="badge-next">NEXT</span>','<p>SAML and OpenID Connect sign-in. Today every user signs in with a strong password and optional authenticator-app MFA.</p>'],
+ ['Arabic quote documents <span class="badge-next">NEXT</span>','<p>The application is fully bilingual. The PDF document is English today; Arabic layout is planned.</p>'],
+ ['Everything else is live <span class="badge-now">TODAY</span>','<p>Product builder, per-risk quoting, bulk, approvals, documents, binding, renewal, commission, roles, audit trail, API and webhooks, English and Arabic.</p>']
+],4);
+acc($('#accFaq'),[
+ ['Do I need developers to launch a product?','<p>No. Tables, forms, rating steps, approval chain and wording are all configured on screen, tested on a test bench, and released with a review step.</p>'],
+ ['Are the rates real?','<p>The demo products use illustrative sample rates. You replace them with your own filed tariff by importing or pasting your tables.</p>'],
+ ['Can brokers see our underwriting loadings?','<p>No. Steps marked internal are folded into the basic premium for brokers. They still see their own commission, unless you turn that off.</p>'],
+ ['How is a price reproduced later?','<p>Every quote revision stores its inputs, the product version and the exact table versions. Pricing uses exact decimals, so re-pricing returns the same number.</p>'],
+ ['What do I need to run it?','<p>Node.js 20 or newer and MySQL 8. Guided setup, a systemd unit, an nginx config and a backup script are included, with instructions for RHEL, Ubuntu, macOS, Windows (for testing) and Docker.</p>'],
+ ['Can several insurers share one installation?','<p>Yes. The super admin chooses multi-tenant at setup, and every insurer\'s data stays isolated.</p>']
+],0);
+
+/* ---------- roles */
+const RL=[['Super admin','#d58cff','S','Installs the platform','Chooses single or multi-tenant, creates insurers and the first admin.','Platform settings and insurers','Nothing hidden: this is the owner'],
+ ['Insurer admin','#9a8cff','A','Configures the insurer','Settings, branding, brokers, users, roles and authority limits.','Settings, document designer, users, API keys','Cannot create or approve quotes'],
+ ['Underwriter','#2fe0b0','U','Builds products, reviews quotes','Rating tables, forms and steps. Reviews and decides quotes within authority.','Every price line, trace and commission','Cannot publish a version they edited'],
+ ['Senior underwriter','#ffbf5a','S','Publishes and decides big risks','The checker for product releases and the approver of escalated and large quotes.','Everything an underwriter sees','No cap on premium or sum insured'],
+ ['Broker admin','#4d9bff','B','Runs an agency','Adds agents, sees every quote the agency wrote, creates API keys for the agency.','The agency\'s quotes and commission','Other agencies and underwriting loadings'],
+ ['Broker','#52b6ff','B','Creates and submits quotes','Quotes, imports, bulk uploads, documents, binds and renews.','Own quotes, premium, fees, taxes and commission','Underwriting loadings and adjustments'],
+ ['Auditor','#ff7a9c','A','Read-only oversight','Audit trail, quotes and configuration, with no way to change anything.','All records and the audit log','Every write action']];
+$("#rolesGrid").innerHTML=RL.map((r,i)=>`<button class="flip role" style="--i:${i};--c:${r[1]}" aria-pressed="false" aria-label="${r[0]}: flip for details"><div class="flip-in"><div class="face front"><div class="avatar" style="--c:${r[1]}">${r[2]}</div><h4>${r[0]}</h4><p>${r[3]}</p><span class="more">What they see ↻</span></div><div class="face back"><h5>${r[0]}</h5><ul><li>${r[4]}</li><li><b>Sees:</b> ${r[5]}</li><li><b>Doesn't see:</b> ${r[6]}</li></ul></div></div></button>`).join('');
+$$('.role').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
+
+/* ---------- document stamp */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.5}).observe($('#paper'));
+
+/* ---------- API terminal typing */
+(function(){
+ const pre=$('#term');
+ const req=[['<span class="c"># 1. ask the platform for a valid body</span>'],['GET /products/WC/api-example'],['<span class="c"># 2. send it</span>'],['{'],['  <span class="k">"product_code"</span>: <span class="s">"WC"</span>,'],['  <span class="k">"external_ref"</span>: <span class="s">"ERP-1001"</span>,'],['  <span class="k">"generate"</span>: <span class="n">true</span>,'],['  <span class="k">"quote"</span>: { <span class="k">"client_name"</span>: <span class="s">"Al Noor Trading LLC"</span>, <span class="k">"start_date"</span>: <span class="s">"2026-11-01"</span> },'],['  <span class="k">"risks"</span>: [{ <span class="k">"occupation"</span>: <span class="s">"CLERK"</span>, <span class="k">"headcount"</span>: <span class="n">12</span>,'],['    <span class="k">"annual_payroll"</span>: <span class="n">144000</span>, <span class="k">"work_location"</span>: <span class="s">"MUSCAT"</span> }]'],['}'],[''],['<span class="s">201 Created</span>'],['{ <span class="k">"quote_no"</span>: <span class="s">"Q-WC-2026-000001"</span>, <span class="k">"status"</span>: <span class="s">"generated"</span>,'],['  <span class="k">"pricing"</span>: { <span class="k">"premium"</span>: <span class="s">"1987.739"</span>, <span class="k">"total"</span>: <span class="s">"2097.625"</span>, <span class="k">"commission"</span>: <span class="s">"198.774"</span> } }'],[''],['<span class="c"># 3. fetch the document</span>'],['GET /quotes/01M4…/pdf  <span class="s">→ 200 application/pdf</span>']];
+ let started=false;
+ function type(){if(started)return;started=true;if(reduce){pre.innerHTML=req.map(r=>r[0]).join('\n');return}
+  let li=0,out='';(function nextLine(){if(li>=req.length){pre.innerHTML=out+'<span class="caret"></span>';return}const line=req[li++][0];const plain=line.replace(/<[^>]+>/g,'').length;let c=0;const step=()=>{c+=3;const sh=sliceHtml(line,c);pre.innerHTML=out+sh+'<span class="caret"></span>';if(c<plain)requestAnimationFrame(step);else{out+=line+'\n';setTimeout(nextLine,li<3?260:90)}};step()})()}
+ function sliceHtml(html,n){let out='',count=0,i=0;while(i<html.length&&count<n){if(html[i]==='<'){const j=html.indexOf('>',i);out+=html.slice(i,j+1);i=j+1}else{out+=html[i];i++;count++}}const open=(out.match(/<span/g)||[]).length-(out.match(/<\/span>/g)||[]).length;return out+'</span>'.repeat(Math.max(0,open))}
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){type();o.disconnect()}},{threshold:.35}).observe(pre);
+})();
+
+/* ---------- language + currency */
+const LG={en:{dir:'ltr',rows:[['Premium','1,987.739'],['Fees and taxes','109.886'],['Total payable','2,097.625'],['Your commission','198.774']]},ar:{dir:'rtl',rows:[['القسط','1,987.739'],['الرسوم والضرائب','109.886'],['الإجمالي المستحق','2,097.625'],['عمولتك','198.774']]}};
+function lang(l){const d=LG[l];$('#lang').dir=d.dir;$('#lang').innerHTML=d.rows.map(r=>`<div class="row"><span>${r[0]}</span><b dir="ltr">OMR ${r[1]}</b></div>`).join('');$$('.seg button[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+$$('.seg button[data-l]').forEach(b=>b.addEventListener('click',()=>lang(b.dataset.l)));lang('en');
+$('#cur').innerHTML=[['OMR',3,'1,987.739'],['KWD',3,'412.350'],['BHD',3,'96.500'],['AED',2,'7,250.00'],['SAR',2,'6,980.50']].map(c=>`<span>${c[0]} ${c[2]}<small>${c[1]} dp</small></span>`).join('');
+})();
+</script>
+</body>
+</html>
