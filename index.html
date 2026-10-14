@@ -311,6 +311,32 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 
+
+/* ---------- walkthrough video: pull-out tab + full-page player */
+.vtab{position:fixed;left:0;top:50%;z-index:150;transform:translate(-8px,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 10px 18px 14px;border:0;border-radius:0 16px 16px 0;color:#fff;font:700 15px var(--font);cursor:pointer;background:linear-gradient(180deg,var(--brand),var(--violet));box-shadow:0 10px 40px rgba(79,110,255,.55),inset -1px 0 0 rgba(255,255,255,.25);transition:transform .45s cubic-bezier(.2,.9,.2,1),box-shadow .3s,padding .3s}
+.vtab:hover,.vtab:focus-visible{transform:translate(0,-50%);padding-inline-end:16px;box-shadow:0 14px 56px rgba(79,110,255,.85),inset -1px 0 0 rgba(255,255,255,.3)}
+.vtab .vplay{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:vpulse 2.2s infinite}
+.vtab .vplay svg{width:14px;height:14px;margin-inline-start:2px}
+@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.vtab .vlabel{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.06em;white-space:nowrap}
+.vtab::after{content:'';position:absolute;right:-6px;top:50%;width:6px;height:44px;margin-top:-22px;border-radius:0 6px 6px 0;background:rgba(255,255,255,.55)}
+.vmodal{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;background:rgba(3,6,16,.97);opacity:0;transition:opacity .35s}
+.vmodal.open{display:flex}.vmodal.show{opacity:1}
+.vbar{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(10,16,40,.9)}
+.vbar strong{font-size:18px;margin-inline-end:auto}
+.vbar a,.vbar button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:700 14px var(--font);cursor:pointer;text-decoration:none;transition:background .2s}
+.vbar a:hover,.vbar button:hover{background:rgba(255,255,255,.16)}
+.vbar .vclose{background:linear-gradient(120deg,var(--brand),var(--violet));border-color:transparent}
+.vstage{flex:1;min-height:0;display:grid;place-items:center;padding:0;position:relative;transform:scale(.94);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.vmodal.show .vstage{transform:none}
+.vframe{width:min(100vw,calc((100vh - 64px) * 16 / 9));aspect-ratio:16/9;max-height:calc(100vh - 64px);border:0;background:#000;position:relative;z-index:2;box-shadow:0 0 120px rgba(77,155,255,.3)}
+.vspin{position:absolute;width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--blue);animation:vs 1s linear infinite;z-index:1}
+@keyframes vs{to{transform:rotate(360deg)}}
+.vhelp{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--mute);font-size:14px;z-index:3;pointer-events:none}
+.vhelp a{color:#fff;pointer-events:auto}
+body.vlock{overflow:hidden}
+@media(max-width:640px){.vtab{padding:12px 7px 12px 10px;font-size:13px}.vtab .vplay{width:28px;height:28px}.vbar strong{font-size:15px}.vbar a span{display:none}}
+
 /* ---------- reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.9,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -323,6 +349,13 @@ footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--mute);fo
 </head>
 <body>
 <div class="bg-glow"></div><div class="bg-grid"></div><div class="cursor-glow" id="cg"></div>
+
+
+<button class="vtab" id="vtab" aria-haspopup="dialog" aria-controls="vmodal" aria-label="Walkthrough video: open the full-page player"><span class="vplay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="vlabel">Walkthrough video</span></button>
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Walkthrough video">
+  <div class="vbar"><strong>Walkthrough video</strong><a id="vopen" href="https://adilo.bigcommand.com/watch/s8s7BqWw" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Open on Adilo</span></a><button class="vclose" id="vclose" aria-label="Close the video"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>
+  <div class="vstage"><div class="vspin" aria-hidden="true"></div><iframe class="vframe" id="vframe" title="Walkthrough video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="vhelp">Video not showing? <a href="https://adilo.bigcommand.com/watch/s8s7BqWw" target="_blank" rel="noopener">Open it on Adilo</a>. Press Esc to close.</div></div>
+</div>
 
 <nav id="nav"><div class="wrap nav-in">
   <a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</a>
@@ -722,6 +755,17 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.cl
   let li=0,out='';(function nextLine(){if(li>=req.length){pre.innerHTML=out+'<span class="caret"></span>';return}const line=req[li++][0];const plain=line.replace(/<[^>]+>/g,'').length;let c=0;const step=()=>{c+=3;const sh=sliceHtml(line,c);pre.innerHTML=out+sh+'<span class="caret"></span>';if(c<plain)requestAnimationFrame(step);else{out+=line+'\n';setTimeout(nextLine,li<3?260:90)}};step()})()}
  function sliceHtml(html,n){let out='',count=0,i=0;while(i<html.length&&count<n){if(html[i]==='<'){const j=html.indexOf('>',i);out+=html.slice(i,j+1);i=j+1}else{out+=html[i];i++;count++}}const open=(out.match(/<span/g)||[]).length-(out.match(/<\/span>/g)||[]).length;return out+'</span>'.repeat(Math.max(0,open))}
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){type();o.disconnect()}},{threshold:.35}).observe(pre);
+})();
+
+
+/* ---------- walkthrough video player */
+(function(){
+ const EMBED='https://adilo.bigcommand.com/embed/s8s7BqWw';
+ const tab=$('#vtab'),m=$('#vmodal'),fr=$('#vframe'),close=$('#vclose');let last=null;
+ function open(){last=document.activeElement;m.classList.add('open');document.body.classList.add('vlock');requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('show')));fr.src=EMBED;close.focus()}
+ function shut(){m.classList.remove('show');document.body.classList.remove('vlock');setTimeout(()=>{m.classList.remove('open');fr.removeAttribute('src');fr.src='about:blank'},reduce?0:350);if(last)last.focus()}
+ tab.addEventListener('click',open);close.addEventListener('click',shut);
+ addEventListener('keydown',e=>{if(!m.classList.contains('open'))return;if(e.key==='Escape')shut();if(e.key==='Tab'){const f=[...m.querySelectorAll('a,button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 })();
 
 /* ---------- language + currency */
