@@ -391,6 +391,58 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 @media(max-width:980px){.flow-grid{grid-template-columns:1fr}.pl-body{grid-template-columns:1fr}.pl-left{border-inline-end:0;border-bottom:1px solid var(--line)}.pl-pipe{grid-template-columns:1fr}.track{height:44px}.chatbox{height:640px}}
 @media(prefers-reduced-motion:reduce){.bub,.tcall,.pcard,.qcard{animation:none}.dots i{animation:none}.pkt.go{animation:none;opacity:0}.fsteps li,.prow,.json .ln{transition:none}}
 
+/* ---------- CEW selection and per-user API keys */
+.cw-stage{padding:18px;min-height:430px;position:relative}
+.cw-h{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cw-row{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#10193a;border:1px solid var(--line);margin-bottom:8px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,border-color .4s,background .4s}
+.cw-row.show{opacity:1;transform:none}
+.cw-row .t{font-weight:700;font-size:14.5px;color:#fff}.cw-row .w{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:2px}
+.cw-code{font:700 11.5px ui-monospace,Menlo,Consolas,monospace;padding:2px 7px;border-radius:7px;background:#0a1230;border:1px solid var(--line);color:#bcd0ff;margin-inline-end:6px}
+.cw-kind{margin-inline-start:auto;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.cw-kind.c{background:rgba(77,155,255,.18);color:var(--blue)}.cw-kind.e{background:rgba(255,122,156,.16);color:var(--pink)}.cw-kind.w{background:rgba(255,191,90,.16);color:var(--amber)}
+.cw-box{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);background:#0a1230;display:grid;place-items:center;font-size:13px;font-weight:900;color:transparent;transition:all .35s;margin-top:1px}
+.cw-box.on{background:var(--brand);border-color:var(--brand);color:#fff}.cw-box.on::after{content:'\2713'}
+.cw-box.lock{opacity:.5}
+.cw-sw{margin-inline-start:auto;flex:none;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.cw-sw i{width:34px;height:19px;border-radius:999px;background:#0a1230;border:1px solid var(--line);position:relative;transition:background .4s}
+.cw-sw i::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--mute);transition:transform .4s,background .4s}
+.cw-sw.on{color:#bff5d8}.cw-sw.on i{background:rgba(53,213,139,.3)}.cw-sw.on i::after{transform:translateX(15px);background:var(--ok)}
+.cw-row.off{border-color:rgba(255,191,90,.6);background:rgba(255,191,90,.06)}.cw-row.off .t{text-decoration:line-through;opacity:.8}
+.cw-why{margin-top:7px;display:none;font-size:13px;color:#ffe2b0;padding:7px 10px;border-radius:9px;border:1px dashed rgba(255,191,90,.6);background:rgba(255,191,90,.08)}.cw-row.off .cw-why{display:block}
+.cw-warn{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(255,191,90,.14);border:1px solid rgba(255,191,90,.5);color:#ffe2b0;font-size:13.5px;font-weight:600;opacity:0;transition:opacity .5s}.cw-warn.show{opacity:1}
+.cw-q{display:grid;grid-template-columns:1.3fr 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:#10193a;border:1px solid var(--line)}
+.cw-tag{display:inline-block;margin-top:5px;padding:3px 11px;border-radius:999px;background:rgba(255,191,90,.2);color:var(--amber);font-weight:800;font-size:12.5px;animation:cwp 1.4s ease-in-out infinite}
+@keyframes cwp{50%{box-shadow:0 0 0 6px rgba(255,191,90,.16)}}
+.cw-modal{position:absolute;inset:18px;background:#0c1431;border:1px solid rgba(124,192,255,.5);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);padding:16px 18px;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .5s,transform .5s;pointer-events:none;overflow:hidden}
+.cw-modal.show{opacity:1;transform:none}
+.cw-modal h4{margin:0 0 8px;font-size:16px}
+.cw-field{margin-top:10px;font-size:12.5px;color:var(--mute);font-weight:700}
+.cw-in{display:block;margin-top:4px;padding:9px 12px;border-radius:10px;background:#070d1f;border:1px solid var(--line);color:#fff;font:600 15px ui-monospace,Menlo,Consolas,monospace;min-height:38px;max-width:200px}
+.cw-in.f{border-color:var(--blue);box-shadow:0 0 0 3px rgba(77,155,255,.25)}
+.cw-hint{margin-top:8px;font-size:12.5px;color:#bcd0ff;padding:8px 10px;border-radius:10px;background:rgba(77,155,255,.12)}
+.cw-btn{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--violet));font-weight:800;font-size:13.5px;transition:transform .2s,box-shadow .3s}.cw-btn.press{transform:scale(.94);box-shadow:0 0 0 6px rgba(77,155,255,.25)}
+.cw-line{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;color:#cfe0ff;font-variant-numeric:tabular-nums}
+.cw-line.new{color:var(--amber);font-weight:700;animation:pop .5s both}
+.cw-out{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.cw-out span{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700;font-size:13px;color:#d4e0ff;opacity:0;transform:translateY(6px);transition:all .5s}.cw-out span.show{opacity:1;transform:none;border-color:rgba(53,213,139,.55)}
+.ky-form{display:grid;gap:12px}
+.ky-lab{font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px;display:block}
+.ky-in{padding:10px 13px;border-radius:11px;background:#070d1f;border:1px solid var(--line);font-weight:600;font-size:14.5px;color:#fff;min-height:42px;display:flex;align-items:center;justify-content:space-between;transition:border-color .3s,box-shadow .3s}
+.ky-in.f{border-color:var(--blue);box-shadow:0 0 0 3px rgba(77,155,255,.25)}
+.ky-in small{color:var(--mute);font-weight:500}
+.ky-menu{display:grid;gap:4px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .4s;margin-top:4px}.ky-menu.open{max-height:150px;opacity:1}
+.ky-menu div{padding:8px 12px;border-radius:9px;background:#10193a;border:1px solid var(--line);font-size:14px;font-weight:600;transition:all .3s}.ky-menu div small{color:var(--mute);font-weight:500;margin-inline-start:8px}
+.ky-menu div.pick{background:rgba(77,155,255,.22);border-color:var(--blue)}
+.ky-seg{display:inline-flex;border-radius:999px;border:1px solid var(--line);overflow:hidden}.ky-seg span{padding:7px 16px;font-weight:700;font-size:13.5px;color:var(--mute);transition:all .4s}.ky-seg span.on{background:linear-gradient(135deg,var(--brand),var(--violet));color:#fff}
+.ky-chips{display:flex;flex-wrap:wrap;gap:8px}.ky-chips span{padding:5px 12px;border-radius:999px;font:700 12.5px ui-monospace,Menlo,Consolas,monospace;border:1px solid rgba(47,224,176,.5);background:rgba(47,224,176,.1);color:#aef3dc;opacity:0;transform:scale(.9);transition:all .4s}.ky-chips span.show{opacity:1;transform:none}
+.ky-secret{margin-top:2px;padding:12px 14px;border-radius:12px;background:rgba(53,213,139,.08);border:1px solid rgba(53,213,139,.5);opacity:0;transition:opacity .5s}.ky-secret.show{opacity:1}
+.ky-secret b{display:block;font:700 14px ui-monospace,Menlo,Consolas,monospace;color:#bff5d8;word-break:break-all;min-height:20px}.ky-secret small{display:block;margin-top:5px;color:var(--mute);font-size:12.5px}
+.ky-aud{display:grid;gap:8px;margin-top:2px}
+.ky-ev{padding:10px 13px;border-radius:12px;background:#10193a;border:1px solid var(--line);font-size:13.5px;color:#d4e0ff;opacity:0;transform:translateX(-12px);transition:all .5s}.ky-ev.show{opacity:1;transform:none}
+.ky-ev b{color:#fff}.ky-ev .via{display:block;margin-top:3px;font:600 12px ui-monospace,Menlo,Consolas,monospace;color:#9fe7c7}
+.ky-ev.old{border-color:rgba(255,191,90,.5)}.ky-ev.new{border-color:rgba(53,213,139,.6);box-shadow:0 0 22px rgba(53,213,139,.2)}
+@media(max-width:980px){.cw-q{grid-template-columns:1fr}.cw-stage{min-height:480px}}
+@media(prefers-reduced-motion:reduce){.cw-row,.cw-out span,.ky-ev,.ky-chips span,.cw-modal{transition:none}.cw-tag{animation:none}}
 /* ---------- roadmap & faq */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 @media(max-width:980px){.two{grid-template-columns:1fr}}
@@ -456,7 +508,7 @@ body.vlock{overflow:hidden}
 
 <nav id="nav"><div class="wrap nav-in">
   <a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</a>
-  <div class="nav-links"><a href="#journey">Journey</a><a href="#calc">Live pricing</a><a href="#features">Features</a><a href="#approvals">Approvals</a><a href="#api">API</a><a href="#agents">AI agents</a><a href="#payloads">Payloads</a><a href="#faq">FAQ</a></div>
+  <div class="nav-links"><a href="#journey">Journey</a><a href="#calc">Live pricing</a><a href="#features">Features</a><a href="#approvals">Approvals</a><a href="#api">API</a><a href="#agents">AI agents</a><a href="#payloads">Payloads</a><a href="#cew">CEWs</a><a href="#keys">API keys</a><a href="#faq">FAQ</a></div>
   <a class="btn btn-primary" href="#start">Get started</a>
 </div></nav>
 
@@ -631,6 +683,64 @@ body.vlock{overflow:hidden}
         <div class="pl-foot" id="plFoot"><span>Signed (HMAC)</span><span>Retries for 24 hours</span><span>Delivery log</span><span>Send again from the quote</span></div>
       </div>
       <div class="ctl"><button type="button" id="plReplay">Replay</button><button type="button" id="plPause" aria-pressed="false">Pause</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="cew"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Conditions, exclusions and warranties</span><h2>Wording that <span class="grad">follows the product</span></h2><p>Write each condition, exclusion and warranty once. Attach the right ones to each product and the quote starts with them all ticked. If someone unticks one, an underwriter sees it, prices it, and signs it off before approval.</p></div>
+  <div class="flow-grid">
+    <div>
+      <ol class="fsteps" id="cwSteps">
+        <li><b>Build the library once</b><span>Start from a sample list of conditions, exclusions and warranties, then edit it to your own wording.</span></li>
+        <li><b>Attach to each product</b><span>Choose the entries per product version, and mark the ones that can never be unticked.</span></li>
+        <li><b>Every quote starts ticked</b><span>The wording is copied onto the quote, so later edits never change an issued quote.</span></li>
+        <li><b>Untick with a reason</b><span>Brokers, staff, the API and AI agents can all leave an item out, but each needs a reason.</span></li>
+        <li><b>The approver sees it first</b><span>An amber tag in the queue opens the unticked items. One amount, even 0, is spread across the risks as a single line.</span></li>
+        <li><b>Everywhere it matters</b><span>Printed on the quote document and carried into your downstream JSON, the API and MCP.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="win" role="img" aria-label="Animated example: a library of conditions, exclusions and warranties is attached to a product, a broker unticks the War and terrorism exclusion and gives a reason, the underwriter sees an amber tag in the approval queue, enters a premium impact of 90 and the quote shows an additional premium line.">
+        <div class="pl-tabs" id="cwTabs"><span>Library</span><span>Product</span><span>New quote</span><span>Approval queue</span><span>Output</span></div>
+        <div class="cw-stage" id="cwStage"></div>
+      </div>
+      <div class="ctl"><button type="button" id="cwReplay">Replay</button><button type="button" id="cwPause" aria-pressed="false">Pause</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="keys"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">API keys</span><h2>A key for <span class="grad">each person</span></h2><p>Administrators issue standard and AI-agent keys to a named broker or staff member. The key can never do more than that person can, and every action it takes is recorded under their name.</p></div>
+  <div class="flow-grid">
+    <div>
+      <ol class="fsteps" id="kySteps">
+        <li><b>Open API and webhooks</b><span>Choose New key. Brokers' own administrators can do this for their own people too.</span></li>
+        <li><b>Pick who it is for</b><span>The key acts as that person: their role, their organisation, their products.</span></li>
+        <li><b>Standard or AI agent</b><span>Choose the scopes. A scope the person's role does not allow is refused.</span></li>
+        <li><b>Shown once</b><span>Copy the secret now. Rotating a key keeps the same owner.</span></li>
+        <li><b>An audit trail with a name</b><span>Every call shows the person and who issued the key. Keys that existed before default to the administrator who made them.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="win" role="img" aria-label="Animated example: an administrator creates an API key, chooses Mariam Broker as the person it is for, selects the AI agent type and scopes, copies the secret once, and the audit log then shows a quote created by Mariam Broker via that key, issued by Ada Admin.">
+        <div class="win-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-inline-start:8px">API and webhooks · New key</span></div>
+        <div class="cw-stage" id="kyStage" style="min-height:440px">
+          <div class="ky-form">
+            <div><span class="ky-lab">Key name</span><div class="ky-in" id="kyName"><span></span></div></div>
+            <div><span class="ky-lab">Issue to</span><div class="ky-in" id="kyWho"><span>Me (Ada Admin)</span><small>&#9662;</small></div>
+              <div class="ky-menu" id="kyMenu"><div>Ada Admin<small>admin · insurer</small></div><div id="kyMariam">Mariam Broker<small>broker · Muscat Brokers LLC</small></div><div>Dina Broker<small>broker · Dubai Brokers</small></div></div></div>
+            <div><span class="ky-lab">Type</span><div class="ky-seg" id="kySeg"><span class="on">Standard API</span><span>AI agent (MCP)</span></div></div>
+            <div><span class="ky-lab">Scopes</span><div class="ky-chips" id="kyChips"><span>mcp:use</span><span>quotes:submit</span></div></div>
+            <div class="ky-secret" id="kySecret"><b id="kySecTxt"></b><small>Shown once. Store it somewhere safe.</small></div>
+          </div>
+          <div class="ky-aud" id="kyAud" style="margin-top:14px">
+            <div class="ky-ev old" id="kyE0"><b>Ada Admin</b> created key <b>Mariam on the go</b> for <b>Mariam Broker</b></div>
+            <div class="ky-ev new" id="kyE1"><b>Mariam Broker</b> · quote.create · Q-WC-2026-000007<span class="via">via key ipk_test_8f3a (issued by Ada Admin)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ctl"><button type="button" id="kyReplay">Replay</button><button type="button" id="kyPause" aria-pressed="false">Pause</button></div>
     </div>
   </div>
 </div></section>
@@ -1031,6 +1141,70 @@ function wirePause(f,pauseBtn,replayBtn){
  }});
  wirePause(f,$('#plPause'),$('#plReplay'));
  once($('#payloads .pl'),f.start);
+}
+
+/* CEW selection */
+{
+ const stage=$('#cwStage'),tabs=$$('#cwTabs span'),stepsEl=$('#cwSteps');
+ const tab=i=>tabs.forEach((t,j)=>t.classList.toggle('on',i===j));
+ const L=[['C-01','Premium payment','Premium must be paid within 30 days of inception.','c','Condition'],['C-05','Deductible','A deductible applies to each and every claim.','c','Condition'],['E-01','War and terrorism','Loss arising from war, invasion or terrorism is excluded.','e','Exclusion'],['E-02','Nuclear contamination','Radioactive contamination is excluded.','e','Exclusion'],['W-05','Safe working practices','The insured complies with health and safety laws.','w','Warranty']];
+ const MAND=['C-01','E-02'];
+ const row=(x,extra)=>`<div class="cw-row" data-c="${x[0]}">${extra?extra(x):''}<div><span class="cw-code">${x[0]}</span><span class="t">${x[1]}</span><span class="w">${x[2]}</span><div class="cw-why"></div></div><span class="cw-kind ${x[3]}">${x[4]}</span></div>`;
+ const reveal=async(w,ms)=>{for(const r of $$('.cw-row',stage)){r.classList.add('show');await w(ms||260)}};
+ async function type(el,text,w){if(reduce){el.textContent=text;return}for(let i=1;i<=text.length;i++){el.textContent=text.slice(0,i);if(i%2===0)await w(22)}}
+ const f=flow({async play(w){
+  setSteps(stepsEl,0);tab(0);
+  stage.innerHTML='<div class="cw-h">Conditions, exclusions and warranties library</div>'+L.map(x=>row(x)).join('')+'<div class="cw-btn" id="cwLoad">Load sample list</div>';
+  await w(500);$('#cwLoad').classList.add('press');await w(350);await reveal(w);await w(1100);
+  setSteps(stepsEl,1);tab(1);
+  stage.innerHTML='<div class="cw-h">Workmen\'s Compensation · version 2 · Settings</div>'+L.map(x=>row(x,y=>`<span class="cw-sw" data-s="${y[0]}"><i></i><b>Optional</b></span>`)).join('');
+  await reveal(w,160);await w(500);
+  for(const c of MAND){const sw=$(`[data-s="${c}"]`,stage);sw.classList.add('on');$('b',sw).textContent='Mandatory';await w(650)}
+  await w(1000);
+  setSteps(stepsEl,2);tab(2);
+  stage.innerHTML='<div class="cw-h">New quote · Conditions, exclusions and warranties</div>'+L.map(x=>row(x,y=>`<span class="cw-box on ${MAND.includes(y[0])?'lock':''}" data-b="${y[0]}"></span>`)).join('')+'<div class="cw-warn" id="cwWarn"></div>';
+  await reveal(w,160);await w(1300);
+  setSteps(stepsEl,3);
+  const r=$('[data-c="E-01"]',stage),b=$('[data-b="E-01"]',stage);
+  await w(500);b.classList.remove('on');r.classList.add('off');
+  const why=$('.cw-why',r);await w(300);await type(why,'Reason: client is a registered charity',w);
+  await w(500);const wn=$('#cwWarn');wn.textContent='1 left out. An underwriter reviews it before the quote can be approved.';wn.classList.add('show');
+  await w(1700);
+  setSteps(stepsEl,4);tab(3);
+  stage.innerHTML='<div class="cw-h">Approval queue</div><div class="cw-q"><div><b>Q-WC-2026-000004</b><div style="color:var(--mute);font-size:13px">Orchid Traders LLC · Pending approval</div><span class="cw-tag">1 CEW(s) unchecked: review</span></div><div style="color:#cfe0ff;font-variant-numeric:tabular-nums">OMR 153.900</div><div class="cw-btn" style="margin:0">Claim</div></div>'+
+   '<div class="cw-modal" id="cwModal"><h4>Conditions, exclusions and warranties left out</h4><div class="cw-row show" style="opacity:1;transform:none"><div><span class="cw-code">E-01</span><span class="t">War and terrorism</span><span class="w">Reason given: client is a registered charity</span></div><span class="cw-kind e">Exclusion</span></div><div class="cw-field">Premium impact (OMR)<span class="cw-in" id="cwAmt"></span></div><div class="cw-hint">One amount, spread across the risks. Leave it at 0 if there is no impact, or add a premium uplift percentage on the quote instead.</div><span class="cw-btn" id="cwSave">Save review</span></div>';
+  await w(1500);$('#cwModal').classList.add('show');await w(900);
+  $('#cwAmt').classList.add('f');await type($('#cwAmt'),'90.000',w);await w(700);$('#cwSave').classList.add('press');await w(700);
+  $('#cwModal').classList.remove('show');await w(600);
+  stage.innerHTML='<div class="cw-h">Price</div><div class="cw-line"><span>Premium before</span><span>OMR 163.695</span></div><div class="cw-line new"><span>Additional premium for unchecked CEWs (E-01)</span><span>+ OMR 90.000</span></div><div class="cw-line" style="border-top:1px dashed var(--line);margin-top:6px;font-weight:800;color:#fff"><span>Premium</span><span>OMR 253.695</span></div><div style="margin-top:10px"><span class="qpill pend" id="cwPill">in review · CEWs reviewed</span></div>';
+  await w(1500);const pill=$('#cwPill');pill.className='qpill gen';pill.textContent='approved';await w(1300);
+  setSteps(stepsEl,5);tab(4);
+  stage.innerHTML='<div class="cw-h">The ticked items travel with the quote</div>'+L.filter(x=>x[0]!=='E-01').map(x=>row(x)).join('')+'<div class="cw-out"><span>Quote PDF</span><span>Downstream JSON</span><span>API</span><span>MCP</span></div>';
+  await reveal(w,150);for(const o of $$('.cw-out span',stage)){o.classList.add('show');await w(350)}
+  setSteps(stepsEl,6);
+ }});
+ wirePause(f,$('#cwPause'),$('#cwReplay'));
+ once($('#cew .win'),f.start);
+}
+
+/* Per-user API key */
+{
+ const stepsEl=$('#kySteps'),name=$('#kyName span'),who=$('#kyWho'),menu=$('#kyMenu'),seg=$$('#kySeg span'),chips=$$('#kyChips span'),sec=$('#kySecret'),secTxt=$('#kySecTxt'),e0=$('#kyE0'),e1=$('#kyE1'),mar=$('#kyMariam');
+ async function type(el,text,w){if(reduce){el.textContent=text;return}for(let i=1;i<=text.length;i++){el.textContent=text.slice(0,i);if(i%2===0)await w(26)}}
+ const f=flow({async play(w){
+  setSteps(stepsEl,0);name.textContent='';who.firstChild.textContent='Me (Ada Admin)';menu.classList.remove('open');mar.classList.remove('pick');
+  seg[0].classList.add('on');seg[1].classList.remove('on');chips.forEach(c=>c.classList.remove('show'));sec.classList.remove('show');secTxt.textContent='';e0.classList.remove('show');e1.classList.remove('show');
+  await w(600);$('#kyName').classList.add('f');await type(name,'Mariam on the go',w);await w(600);$('#kyName').classList.remove('f');
+  setSteps(stepsEl,1);await w(300);who.classList.add('f');menu.classList.add('open');await w(1100);mar.classList.add('pick');await w(800);
+  who.firstChild.textContent='Mariam Broker';menu.classList.remove('open');who.classList.remove('f');await w(900);
+  setSteps(stepsEl,2);await w(300);seg[0].classList.remove('on');seg[1].classList.add('on');await w(700);
+  for(const c of chips){c.classList.add('show');await w(450)}await w(900);
+  setSteps(stepsEl,3);sec.classList.add('show');await type(secTxt,'ipk_test_8f3a2c91e07d4b55a1c6f2e9b3d84a70',w);await w(1500);
+  setSteps(stepsEl,4);e0.classList.add('show');await w(1100);e1.classList.add('show');await w(1500);
+  setSteps(stepsEl,5);
+ }});
+ wirePause(f,$('#kyPause'),$('#kyReplay'));
+ once($('#keys .win'),f.start);
 }
 })();
 </script>
