@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release notes | Insurance Pricing Platform</title>
+<meta name="description" content="What is new in each version of the Insurance Pricing Platform.">
+<meta name="theme-color" content="#060913">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f6fed'/%3E%3Cpath d='M12 5l7 4-7 4-7-4 7-4z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5 13l7 4 7-4' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round' opacity='.6'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:400;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:500;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:600;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2')}
+:root{
+  --bg:#060913;--bg2:#0b1230;--panel:#0f1838;--panel2:#141f47;--ink:#f4f7ff;--mute:#a4b3d9;--line:rgba(150,175,255,.18);
+  --blue:#4d9bff;--brand:#2f6fed;--violet:#7b5cff;--teal:#2fe0b0;--amber:#ffbf5a;--pink:#ff7a9c;--ok:#35d58b;--bad:#ff5d73;
+  --font:'Bricolage Grotesque','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --r:20px;--shadow:0 30px 80px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{width:min(780px,calc(100% - 40px));margin-inline:auto}
+header{padding:28px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;width:min(1180px,calc(100% - 40px))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--brand)}
+main{padding:56px 0 70px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;margin:40px 0 8px;font-weight:700}
+p,li{color:var(--mute)} p{margin:0 0 14px} ul{padding-inline-start:22px;margin:0 0 14px} li{margin-bottom:6px}
+strong{color:var(--ink)}
+.updated{color:var(--mute);font-size:15px;margin-bottom:28px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
+article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin:0 0 22px}
+article h2{margin:0 0 4px;font-size:24px}
+.ver{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(77,155,255,.18);color:var(--blue);font-weight:800;font-size:13px;margin-inline-end:10px}
+article .d{color:var(--mute);font-size:14px;margin-bottom:12px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</a><a href="./">← Back to the home page</a></div></header>
+<main><div class="wrap">
+<h1>Release notes</h1>
+<p class="updated">Each new version, newest first.</p>
+<!-- POSTS -->
+<article id="v1-1-0"><h2><span class="ver">v1.1.0</span>See the impact, offer options, understand the book</h2><div class="d">31 October 2026</div>
+<p>Underwriters can test a rate change before publishing it, brokers can price options side by side, and managers get reports. Super admins can switch every new capability on or off.</p>
+<ul>
+<li><strong>Rate-change impact testing.</strong> Re-price past quotes on a draft product version and see how premiums would move, by quote and by broker, including quotes that would now be declined or referred.</li>
+<li><strong>Quote options.</strong> Create variants of a quote, such as a higher limit or an extension, compare them in one table, and continue with the one the client wants.</li>
+<li><strong>Reports.</strong> The funnel from created to bound, premium by month, product and broker, approval speed, referral reasons, Excel export, and scheduled report emails.</li>
+<li><strong>Feature switches.</strong> Super admins can turn capabilities on or off for the whole platform.</li>
+<li><strong>What is new.</strong> Release notes inside the app, announced once to every user.</li>
+</ul></article>
+</div></main>
+<footer><div class="wrap"><span>Insurance Pricing Platform</span><a href="./">Back to the home page</a></div></footer>
+</body>
+</html>
