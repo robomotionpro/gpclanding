@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Release notes | Insurance Pricing Platform</title>
-<meta name="description" content="What is new in each version of the Insurance Pricing Platform.">
+<title>Changelog | Insurance Pricing Platform</title>
+<meta name="description" content="Every version of the Insurance Pricing Platform and what changed in it.">
 <meta name="theme-color" content="#060913">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f6fed'/%3E%3Cpath d='M12 5l7 4-7 4-7-4 7-4z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5 13l7 4 7-4' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round' opacity='.6'/%3E%3C/svg%3E">
 <style>
@@ -34,10 +34,18 @@ p,li{color:var(--mute)} p{margin:0 0 14px} ul{padding-inline-start:22px;margin:0
 strong{color:var(--ink)}
 .updated{color:var(--mute);font-size:15px;margin-bottom:28px}
 .note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
-article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin:0 0 22px}
-article h2{margin:0 0 4px;font-size:24px}
-.ver{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(77,155,255,.18);color:var(--blue);font-weight:800;font-size:13px;margin-inline-end:10px}
-article .d{color:var(--mute);font-size:14px;margin-bottom:12px}
+.wrap{width:min(900px,calc(100% - 40px))}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.toc a{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-decoration:none;font-weight:700;font-size:14px;color:var(--ink)}
+.toc a:hover{border-color:var(--blue)}.toc a.cur{background:linear-gradient(135deg,var(--brand),var(--violet));border-color:transparent}
+article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin:0 0 22px;scroll-margin-top:20px}
+article h2{margin:0 0 4px;font-size:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ver{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(77,155,255,.18);color:var(--blue);font-weight:800;font-size:13px}
+.ver.un{background:rgba(255,191,90,.18);color:var(--amber)}
+.d{color:var(--mute);font-size:14px;margin-bottom:12px}
+h3.g{margin:16px 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+h3.g.Added{color:var(--ok)}h3.g.Changed{color:var(--blue)}h3.g.Fixed{color:var(--amber)}h3.g.Security{color:var(--pink)}h3.g.Removed{color:var(--mute)}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 26px;font-size:15px}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
@@ -45,36 +53,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <header><div class="wrap"><a class="brand" href="./"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</a><a href="./">← Back to the home page</a></div></header>
 <main><div class="wrap">
-<h1>Release notes</h1>
-<p class="updated">Each new version, newest first.</p>
-<!-- POSTS -->
-<article id="v1-3-0"><h2><span class="ver">v1.3.0</span>Screening, notification channels and leaner AI agents</h2><div class="d">31 October 2026</div>
-<p>Catch problem risks at quote time, hear about events where your team already works, and spend fewer tokens on AI agents.</p>
-<ul>
-<li><strong>Pre-quote checks.</strong> Screen client names against watch lists (close spellings count), check formats such as registration numbers, validate VINs, or ask an external service. A hit can warn, or send the quote to an underwriter, who sees exactly what matched.</li>
-<li><strong>Notification channels.</strong> Post events such as submitted, approved, bound, client accepted, SLA and renewals to Slack, Microsoft Teams, Discord, a signed generic webhook or WhatsApp, as they happen or as a daily summary.</li>
-<li><strong>Leaner AI agents.</strong> The product description an agent reads is short by default, with full detail on request.</li>
-<li><strong>Everything switchable.</strong> A super admin can turn each capability, and each channel type, on or off.</li>
-</ul></article>
-<article id="v1-2-0"><h2><span class="ver">v1.2.0</span>Renewals, client acceptance and enterprise sign-in</h2><div class="d">31 October 2026</div>
-<p>Keep the business you already have, let clients accept online, and meet corporate sign-in requirements.</p>
-<ul>
-<li><strong>Renewals.</strong> A list of bound quotes whose cover is about to end, a one-click renewal for the next term priced on the current product version with a comparison to the expiring quote, and a reminder to the quote creator.</li>
-<li><strong>Client acceptance link.</strong> Send an approved quote to the client as a private, expiring page with the price, the wording and the PDF. When they accept, the quote is bound and your Bound webhooks and payloads fire.</li>
-<li><strong>Single sign-on.</strong> OpenID Connect for Entra ID, Okta, Google and Keycloak, with optional account creation and an option to require it.</li>
-<li><strong>Two-factor enforcement.</strong> Require every user to set up an authenticator app.</li>
-<li><strong>API key expiry reminders</strong> 14, 7 and 1 days before a key expires.</li>
-</ul></article>
-<article id="v1-1-0"><h2><span class="ver">v1.1.0</span>See the impact, offer options, understand the book</h2><div class="d">31 October 2026</div>
-<p>Underwriters can test a rate change before publishing it, brokers can price options side by side, and managers get reports. Super admins can switch every new capability on or off.</p>
-<ul>
-<li><strong>Rate-change impact testing.</strong> Re-price past quotes on a draft product version and see how premiums would move, by quote and by broker, including quotes that would now be declined or referred.</li>
-<li><strong>Quote options.</strong> Create variants of a quote, such as a higher limit or an extension, compare them in one table, and continue with the one the client wants.</li>
-<li><strong>Reports.</strong> The funnel from created to bound, premium by month, product and broker, approval speed, referral reasons, Excel export, and scheduled report emails.</li>
-<li><strong>Feature switches.</strong> Super admins can turn capabilities on or off for the whole platform.</li>
-<li><strong>What is new.</strong> Release notes inside the app, announced once to every user.</li>
-</ul></article>
+<h1>Changelog</h1>
+<p class="updated">Every version of the platform, newest first. <span id="cur"></span></p>
+<div class="how"><strong>How versions work.</strong> Numbers read major.minor.patch. A <em>minor</em> release (1.2 to 1.3) adds capabilities and never removes any. A <em>patch</em> (1.3.0 to 1.3.1) only fixes problems. A <em>major</em> release (1.x to 2.0) is the only kind that may change how something you rely on works, and it is announced here first. Fixes already made but not yet in a numbered version appear under “Unreleased”. The application shows the same release notes under What is new.</div>
+<nav class="toc" id="toc" aria-label="Versions"></nav>
+<div id="posts"></div>
+<noscript><p>This page needs JavaScript to list the versions.</p></noscript>
 </div></main>
 <footer><div class="wrap"><span>Insurance Pricing Platform</span><a href="./">Back to the home page</a></div></footer>
+<script src="assets/releases.js"></script>
+<script>
+(function(){
+  var R=window.RELEASES||[], esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var fmt=function(d){if(!d)return '';var p=d.split('-');return +p[2]+' '+months[+p[1]-1]+' '+p[0]};
+  var id=function(v){return 'v'+String(v).replace(/\./g,'-')};
+  var latest=R.filter(function(r){return r.version!=='unreleased'})[0];
+  if(latest)document.getElementById('cur').textContent='Latest: v'+latest.version+'.';
+  document.getElementById('toc').innerHTML=R.map(function(r){return '<a href="#'+id(r.version)+'">'+(r.version==='unreleased'?'Unreleased':'v'+esc(r.version))+'</a>'}).join('');
+  document.getElementById('posts').innerHTML=R.map(function(r){
+    var un=r.version==='unreleased';
+    return '<article id="'+id(r.version)+'"><h2><span class="ver'+(un?' un':'')+'">'+(un?'Unreleased':'v'+esc(r.version))+'</span>'+esc(r.title)+'</h2>'+
+      '<div class="d">'+(r.date?fmt(r.date):(un?'Not yet released':'Initial release'))+'</div>'+(r.summary?'<p>'+esc(r.summary)+'</p>':'')+
+      r.groups.map(function(g){return '<h3 class="g '+esc(g.type)+'">'+esc(g.type)+'</h3><ul>'+g.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>'}).join('')+'</article>';
+  }).join('');
+  function mark(){var h=location.hash;[].forEach.call(document.querySelectorAll('.toc a'),function(a){a.classList.toggle('cur',a.getAttribute('href')===h)})}
+  addEventListener('hashchange',mark);mark();
+})();
+</script>
 </body>
 </html>

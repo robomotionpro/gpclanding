@@ -55,6 +55,9 @@ nav.scrolled{background:rgba(6,9,19,.78);backdrop-filter:blur(14px);-webkit-back
 .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;box-shadow:0 0 24px rgba(77,155,255,.6)}
 .nav-links{display:flex;gap:24px;margin-inline-start:auto;font-weight:600;font-size:15px;color:var(--mute)}
 .nav-links a{text-decoration:none;position:relative;padding:6px 0;transition:color .2s}
+.nav-links a{white-space:nowrap}.nav-in .brand{white-space:nowrap}
+@media(max-width:1380px){.nav-links{gap:15px;font-size:14px}}
+@media(max-width:1180px){.nav-links a[href='#journey'],.nav-links a[href='#approvals']{display:none}}
 .nav-links a:hover{color:#fff}
 .nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .nav-links a:hover::after{transform:scaleX(1)}
@@ -443,6 +446,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .ky-ev.old{border-color:rgba(255,191,90,.5)}.ky-ev.new{border-color:rgba(53,213,139,.6);box-shadow:0 0 22px rgba(53,213,139,.2)}
 @media(max-width:980px){.cw-q{grid-template-columns:1fr}.cw-stage{min-height:480px}}
 @media(prefers-reduced-motion:reduce){.cw-row,.cw-out span,.ky-ev,.ky-chips span,.cw-modal{transition:none}.cw-tag{animation:none}}
+/* ---------- latest release banner */
+.relbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;width:min(1180px,calc(100% - 40px));margin:26px auto 0;padding:14px 20px;border-radius:16px;border:1px solid rgba(124,192,255,.4);background:linear-gradient(120deg,rgba(77,155,255,.16),rgba(123,92,255,.12));text-decoration:none;color:var(--ink);transition:border-color .3s,transform .3s}
+.relbar:hover{border-color:var(--blue);transform:translateY(-2px)}
+.relbar[hidden]{display:none}
+.rb-v{padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--violet));font-weight:800;font-size:13px}
+.rb-t{font-weight:700;flex:1;min-width:220px}.rb-go{color:var(--blue);font-weight:800;font-size:14.5px}
+.vtag{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(77,155,255,.2);color:var(--blue);font-weight:800;font-size:11.5px;vertical-align:middle}
 /* ---------- roadmap & faq */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 @media(max-width:980px){.two{grid-template-columns:1fr}}
@@ -508,7 +518,7 @@ body.vlock{overflow:hidden}
 
 <nav id="nav"><div class="wrap nav-in">
   <a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</a>
-  <div class="nav-links"><a href="#journey">Journey</a><a href="#calc">Live pricing</a><a href="#features">Features</a><a href="#approvals">Approvals</a><a href="#api">API</a><a href="#agents">AI agents</a><a href="#payloads">Payloads</a><a href="#cew">CEWs</a><a href="#keys">API keys</a><a href="#faq">FAQ</a></div>
+  <div class="nav-links"><a href="#journey">Journey</a><a href="#calc">Live pricing</a><a href="#features">Features</a><a href="#approvals">Approvals</a><a href="#api">API</a><a href="#agents">AI agents</a><a href="#payloads">Payloads</a><a href="#cew">CEWs</a><a href="#keys">API keys</a><a href="releases.html">Changelog</a><a href="#faq">FAQ</a></div>
   <a class="btn btn-primary" href="#start">Get started</a>
 </div></nav>
 
@@ -534,6 +544,8 @@ body.vlock{overflow:hidden}
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="marq-track" id="marq"></div></div>
+
+<a class="relbar rv" id="relbar" href="releases.html" hidden><span class="rb-v" id="rbV"></span><span class="rb-t" id="rbT"></span><span class="rb-go">What changed &rarr;</span></a>
 
 <section id="why"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">Built for underwriters</span><h2>Everything between a rate sheet and a <span class="grad">bound policy</span></h2><p>One platform for the people who build products, the brokers who sell them, and the underwriters who decide. No spreadsheets, no e-mail threads, no rates nobody can explain.</p></div>
@@ -771,8 +783,9 @@ body.vlock{overflow:hidden}
   <div class="cta"><a class="btn btn-primary" href="#journey">Replay the journey</a><a class="btn btn-ghost" href="#features">Explore every feature</a></div>
 </div></div></section>
 
-<footer><div class="wrap foot"><div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</div><span>Sample rates are illustrative. Screens shown are from the running application.</span><span><a href="releases.html">Release notes</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:support@builtbykris.com">support@builtbykris.com</a></span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap foot"><div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Pricing Platform</div><span>Sample rates are illustrative. Screens shown are from the running application.</span><span><a href="releases.html" id="ftVer">Changelog</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:support@builtbykris.com">support@builtbykris.com</a></span><a href="#top">Back to top ↑</a></div></footer>
 
+<script src="assets/releases.js"></script>
 <script>
 (function(){
 'use strict';
@@ -780,6 +793,11 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=(v,d=3)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- latest release (from assets/releases.js) */
+(function(){const R=(window.RELEASES||[]).filter(r=>r.version!=='unreleased'),l=R[0];if(!l)return;
+ const b=$('#relbar');if(b){$('#rbV').textContent='v'+l.version;$('#rbT').textContent='Latest release: '+l.title;b.hidden=false}
+ const f=$('#ftVer');if(f)f.textContent='Changelog · v'+l.version})();
 
 /* ---------- nav + cursor glow */
 const nav=$('#nav'); addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
@@ -882,6 +900,17 @@ const IC={
  table:'<path d="M3 5h18v14H3zM3 10h18M9 5v14"/>',form:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h4"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',flask:'<path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-6-10V3"/>',git:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6h4a4 4 0 0 1 4 4v0"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.5 3 6"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-1.7 3-1.7s3 .7 3 1.7-1.3 1.7-3 1.7-3 .7-3 1.7 1.3 1.7 3 1.7 3-.7 3-1.7"/>',doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',stamp:'<path d="M8 21h8M5 17h14v-3a4 4 0 0 0-4-4h-1V7a2 2 0 1 0-4 0v3H9a4 4 0 0 0-4 4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',hook:'<path d="M4 12a8 8 0 1 0 8-8M12 4v4M4 4l4 4"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',server:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',chart:'<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',swap:'<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const CAT=[
+ {id:'new',name:"What's new",c:'#ffbf5a',f:[
+  ['up','Rate-change impact testing','Know before you publish','Version 1.1',['Re-price past quotes on a draft version','Premium change overall, by broker and by quote','See quotes that would now be declined or referred','Export the comparison to CSV']],
+  ['copy','Quote options','Offer the client a choice','Version 1.1',['Variants of one quote: a higher limit, an extension','Compared side by side with what differs','Choose one; the others are withdrawn','Wording left out shown per option']],
+  ['grid','Reports and exports','The book at a glance','Version 1.1',['Funnel from created to bound, with rates','Premium by month, product and broker','Approval speed, SLA and referral reasons','Excel export and scheduled emails']],
+  ['shield','Feature switches','The super admin decides','Version 1.1',['Turn each capability on or off platform-wide','Switched-off features vanish from app, API and MCP','Every notification channel type separately','Insurers keep their own switches too']],
+  ['swap','Renewals','Keep the business','Version 1.2',['List of cover ending in 30, 60 or 90 days','One-click renewal on the current product version','Compared with the expiring quote line by line','One reminder to the quote creator']],
+  ['stamp','Client acceptance link','Online acceptance','Version 1.2',['Private, expiring page with price, wording and PDF','Accepting binds the quote and fires your webhooks','Client can decline with a reason','Never shows commission or internal lines']],
+  ['lock','Single sign-on and MFA','Enterprise sign-in','Version 1.2',['OpenID Connect: Entra ID, Okta, Google, Keycloak','Optional account creation on first sign-in','Require SSO or an authenticator app for everyone','API key expiry reminders at 14, 7 and 1 days']],
+  ['eye','Pre-quote checks','Screen before you price','Version 1.3',['Watch lists that catch close spellings','Formats, VIN validation, external services','A hit warns or refers to an underwriter','A service that is down never blocks quoting']],
+  ['mail','Notification channels','Where your team already works','Version 1.3',['Slack, Teams, Discord, signed webhook, WhatsApp','Each event, or one daily summary','Retries, delivery log and a test button','Every channel type can be switched off']],
+  ['bolt','Leaner AI agents','Fewer tokens per quote','Version 1.3',['Short product description by default','Full detail for any field on request','Same guardrails: confirm before create, view before submit','Sample request body only when asked']]]},
  {id:'build',name:'Build products',c:'#2fe0b0',f:[
   ['table','Rating tables','Lookup, range and matrix tables','Three table types',['Overlap and gap checks on ranges','Paste from Excel, or import Excel / CSV','Unit-test panel beside the grid','Versioned, and pinned by each product']],
   ['form','Form builder','Drag fields into sections','13 field types',['Text, long text, e-mail, phone, numbers, currency, percentage, date','Select, multi-select and yes / no','Options read from a rating table','Live preview with the real logic']],
@@ -914,7 +943,7 @@ const CAT=[
   ['stamp','Stamps and signature','Official, but only when approved','Up to three stamps',['PNG or JPEG upload','Position and size','Approved only, or every quote','Signature block with name and title']],
   ['lock','Watermark and fine print','Unapproved quotes say so','Regulatory wording',['Custom watermark text','Fine print on the page','Terms per product','Footer on every page']],
   ['coin','Commission','A step in the product','Per risk, summed per quote',['Rate set by the product','Follows underwriter adjustments','Visible to the broker if allowed','In Excel exports and the policy record']],
-  ['copy','Bind and renew','One click to bind','Clone to renew',['Policy-ready JSON record','Clone a bound quote into a draft','Change members, then price again','Previous quote stays untouched']],
+  ['copy','Bind and renew','One click to bind','One click to renew',['Policy-ready JSON record','Renew a bound quote on the current version','Compare with the expiring quote','Previous quote stays untouched']],
   ['chart','Dashboards','Pipeline at a glance','Per role',['Quotes by status','Premium by product','Underwriting health: overdue, SLA breaches','Recent quotes and approvals queue']]]},
  {id:'integrate',name:'API and webhooks',c:'#7b5cff',f:[
   ['key','Scoped API keys','Least privilege by default','Live and test keys',['Product allow-list and IP / CIDR allow-list','Expiry and rotation with a grace period','Per-minute rate limit and monthly quota','Test keys create sandbox quotes']],
@@ -929,11 +958,11 @@ const CAT=[
   ['globe','English and Arabic','Full right-to-left layout','Language toggle',['Every screen translated','Option labels in both languages','Per-user language','Dark and light themes']],
   ['coin','Five currencies','OMR, AED, SAR, KWD, BHD','Correct decimals',['Three decimals for rial and dinars','Two for dirham and riyal','Rounding rule per product','Authority limits per currency']],
   ['users','Single or multi-tenant','Chosen at setup','Isolated insurers',['Products, tables, users, quotes separated','Switch back while at most one insurer','Brokers scoped to their agency','Sub-agencies supported']],
-  ['lock','Sign-in security','Modern by default','Argon2id',['Authenticator-app MFA','Lockout after repeated failures','Rotating sessions with replay detection','Password rules enforced']],
+  ['lock','Sign-in security','Modern by default','Argon2id',['Authenticator-app MFA, required for everyone if you choose','Single sign-on with OpenID Connect','Lockout after repeated failures','Rotating sessions with replay detection']],
   ['shield','Roles and permissions','Seven built-in roles','Custom roles too',['Clone a role and trim it','Permissions grouped by area','Per-organisation scoping','Auditor sees all, changes nothing']],
   ['eye','Audit trail','Tamper-evident','Chained entries',['Every sensitive action recorded','Hash of the previous entry','Retention you control','Searchable by user and action']],
   ['server','Runs anywhere','Linux, macOS, Windows, Docker','Node.js and MySQL 8',['Guided setup wizard','systemd unit and nginx config included','Backup script included','Health endpoint for monitoring']],
-  ['mail','Notifications','In-app, with optional e-mail','No lost approvals',['Queue badges and bell','SMTP when you configure it','Reminders and escalations','Webhook events for your own tools']]]}];
+  ['mail','Notifications','In-app, e-mail and chat','No lost approvals',['Queue badges and bell, optional e-mail','Slack, Teams, Discord, WhatsApp and webhook','Reminders and escalations','Webhook events for your own tools']]]}];
 const tabs=$('#tabs'),cards=$('#cards');let tabId='build';
 CAT.forEach(c=>tabs.insertAdjacentHTML('beforeend',`<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id===tabId}">${c.name}<small>${c.f.length}</small></button>`));
 function showTab(id){tabId=id;$$('.tab',tabs).forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));const c=CAT.find(x=>x.id===id);
@@ -976,13 +1005,15 @@ acc($('#accRoute'),[
  ['What if nobody acts?','<ul><li>A reminder goes out at a set share of the deadline</li><li>When the deadline passes, the quote escalates automatically</li><li>Quotes that are never accepted expire on their own</li></ul>']
 ]);
 acc($('#accRoad'),[
- ['Mid-term endorsements <span class="badge-next">NEXT</span>','<p>Adding and removing members on a bound policy, with a premium adjustment. Today the clone-and-reprice route covers changes at renewal, and quotes can be edited before binding.</p>'],
+ ['Mid-term endorsements <span class="badge-next">NEXT</span>','<p>Adding and removing members on a bound policy, with a premium adjustment. Today renewal is one click, and quotes can be edited before binding.</p>'],
  ['Commission statements and payouts <span class="badge-next">NEXT</span>','<p>Commission is calculated precisely per risk and per quote today, and exported. Statements and payment runs are planned.</p>'],
- ['Single sign-on <span class="badge-next">NEXT</span>','<p>SAML and OpenID Connect sign-in. Today every user signs in with a strong password and optional authenticator-app MFA.</p>'],
+ ['SAML sign-in <span class="badge-next">NEXT</span>','<p>OpenID Connect single sign-on is live (Entra ID, Okta, Google, Keycloak), along with required authenticator-app MFA. SAML is planned for identity providers that do not offer OpenID Connect.</p>'],
  ['Arabic quote documents <span class="badge-next">NEXT</span>','<p>The application is fully bilingual. The PDF document is English today; Arabic layout is planned.</p>'],
- ['Everything else is live <span class="badge-now">TODAY</span>','<p>Product builder, per-risk quoting, bulk, approvals, documents, binding, renewal, commission, roles, audit trail, API and webhooks, English and Arabic.</p>']
+ ['Everything else is live <span class="badge-now">TODAY</span>','<p>Product builder, per-risk quoting, bulk, approvals, documents, binding, renewals, client acceptance, pre-quote checks, reports, commission, roles, single sign-on, audit trail, API, MCP, webhooks and chat notifications, English and Arabic.</p>']
 ],4);
 acc($('#accFaq'),[
+ ['Can we use our company sign-in?','<p>Yes. Connect any OpenID Connect provider such as Entra ID, Okta, Google or Keycloak, optionally create accounts on first sign-in, and require it for everyone except administrators. You can also require an authenticator app for all users.</p>'],
+ ['Where can I see what changed between versions?','<p>The <a href="releases.html">changelog</a> lists every version, newest first, including fixes that are made but not yet released. The application shows the same notes under What is new.</p>'],
  ['Do I need developers to launch a product?','<p>No. Tables, forms, rating steps, approval chain and wording are all configured on screen, tested on a test bench, and released with a review step.</p>'],
  ['Are the rates real?','<p>The demo products use illustrative sample rates. You replace them with your own filed tariff by importing or pasting your tables.</p>'],
  ['Can brokers see our underwriting loadings?','<p>No. Steps marked internal are folded into the basic premium for brokers. They still see their own commission, unless you turn that off.</p>'],
